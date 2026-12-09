@@ -280,7 +280,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Harmonização Primária e Secundária',
           subtitle:
             'Alinhamento rigoroso entre a hierarquia frontal do cartucho e o rótulo envolvente do frasco âmbar.',
-          imageSrc: '/assets/tz15-packaging-pair.jpg',
+          imageSrc: '/assets/aistudio/conjunto_d4fffc09.webp',
           imageAlt: 'Conjunto completo TZ15® com frasco âmbar e cartucho branco e dourado.',
           dimensions: 'Cartucho 42 × 42 × 78 mm · Frasco Ø 22 × 54 mm',
           material: 'Cartão triplex 350 g/m² + Vidro borossilicato âmbar Tipo I',
@@ -312,7 +312,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Embalagem Primária — Frasco 15 mg/0,7 ml',
           subtitle:
             'Vidro âmbar fotoprotetor com tampa flip-off dourada metálica, colarinho em alumínio anodizado e rótulo clínico de alta definição.',
-          imageSrc: '/assets/tz15-vial-closeup.jpg',
+          imageSrc: '/assets/aistudio/frasco-ambar_9dba6f2c.webp',
           imageAlt: 'Detalhe aproximado do frasco-ampola âmbar TZ15® Tirzepatida 15 mg/0,7 ml.',
           dimensions: 'Ø 22,0 mm × 54,5 mm (volume nominal 2 ml)',
           material: 'Vidro borossilicato neutro âmbar Tipo I (USP)',
@@ -344,7 +344,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Embalagem Secundária — Cartucho Estrutural',
           subtitle:
             'Cartucho vertical em papel cartão marfim de alta gramatura com lacre superior em louro dourado e gravação lateral em relevo seco.',
-          imageSrc: '/assets/tz15-carton-closeup.jpg',
+          imageSrc: '/assets/aistudio/caixa_cfcf1a27.webp',
           imageAlt: 'Detalhe do cartucho externo branco e dourado TZ15® com selo de louro.',
           dimensions: '42,0 mm × 42,0 mm × 78,0 mm',
           material: 'Papel cartão farmacêutico 350 g/m² certificado FSC',
@@ -577,7 +577,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Armonización Primaria y Secundaria',
           subtitle:
             'Alineación precisa entre la jerarquía frontal del estuche y la etiqueta envolvente del vial ámbar.',
-          imageSrc: '/assets/tz15-packaging-pair.jpg',
+          imageSrc: '/assets/aistudio/conjunto_d4fffc09.webp',
           imageAlt: 'Conjunto completo TZ15® con vial ámbar y estuche blanco y dorado.',
           dimensions: 'Estuche 42 × 42 × 78 mm · Vial Ø 22 × 54 mm',
           material: 'Cartulina triplex 350 g/m² + Vidrio borosilicato ámbar Tipo I',
@@ -609,7 +609,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Envase Primario — Vial 15 mg/0,7 ml',
           subtitle:
             'Vidrio ámbar fotoprotector con tapa flip-off dorada metálica, casquillo de aluminio y etiqueta clínica de alta definición.',
-          imageSrc: '/assets/tz15-vial-closeup.jpg',
+          imageSrc: '/assets/aistudio/frasco-ambar_9dba6f2c.webp',
           imageAlt: 'Detalle del vial ámbar TZ15® Tirzepatida 15 mg/0,7 ml.',
           dimensions: 'Ø 22,0 mm × 54,5 mm (volumen nominal 2 ml)',
           material: 'Vidrio borosilicato neutro ámbar Tipo I (USP)',
@@ -641,7 +641,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Envase Secundario — Estuche Estructural',
           subtitle:
             'Estuche vertical en cartulina marfil de alto gramaje con precinto de laurel dorado y relieve seco lateral.',
-          imageSrc: '/assets/tz15-carton-closeup.jpg',
+          imageSrc: '/assets/aistudio/caixa_cfcf1a27.webp',
           imageAlt: 'Detalle del estuche blanco y dorado TZ15® con sello de laurel.',
           dimensions: '42,0 mm × 42,0 mm × 78,0 mm',
           material: 'Cartulina farmacéutica 350 g/m² certificada FSC',
@@ -874,7 +874,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Primär- und Sekundärharmonie',
           subtitle:
             'Präzise Abstimmung zwischen Frontlayout der Faltschachtel und umlaufendem Etikett des Braunglas-Fläschchens.',
-          imageSrc: '/assets/tz15-packaging-pair.jpg',
+          imageSrc: '/assets/aistudio/conjunto_d4fffc09.webp',
           imageAlt: 'TZ15® Gesamtensemble aus Braunglas-Fläschchen und weiß-goldener Faltschachtel.',
           dimensions: 'Schachtel 42 × 42 × 78 mm · Fläschchen Ø 22 × 54 mm',
           material: 'Triplex-Karton 350 g/m² + Typ-I-Braunglas',
@@ -906,7 +906,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Primärverpackung — Fläschchen 15 mg/0,7 ml',
           subtitle:
             'Lichtschützendes Braunglas mit goldener Flip-Off-Kappe, Aluminium-Bördelring und hochauflösendem Etikett.',
-          imageSrc: '/assets/tz15-vial-closeup.jpg',
+          imageSrc: '/assets/aistudio/frasco-ambar_9dba6f2c.webp',
           imageAlt: 'Detailansicht des TZ15® Tirzepatida 15 mg/0,7 ml Braunglas-Fläschchens.',
           dimensions: 'Ø 22,0 mm × 54,5 mm (Nennvolumen 2 ml)',
           material: 'Neutrales Typ-I-Borosilikat-Braunglas (USP)',
@@ -938,7 +938,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           title: 'Sekundärverpackung — Struktur-Faltschachtel',
           subtitle:
             'Aufrechte Faltschachtel aus schwerem Elfenbeinkarton mit goldenem Lorbeersiegel und seitlicher Blindprägung.',
-          imageSrc: '/assets/tz15-carton-closeup.jpg',
+          imageSrc: '/assets/aistudio/caixa_cfcf1a27.webp',
           imageAlt: 'Detailansicht der weiß-goldenen TZ15® Faltschachtel mit Lorbeersiegel.',
           dimensions: '42,0 mm × 42,0 mm × 78,0 mm',
           material: 'Pharmakarton 350 g/m², FSC-zertifiziert',

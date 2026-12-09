@@ -71,8 +71,14 @@ export function PackagingSection({ content }: PackagingSectionProps) {
 
         {/* Balanced 2-column Packaging Inspector */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left 7 cols: High-res studio packaging photograph */}
-          <div className="lg:col-span-7 relative flex items-center justify-center overflow-hidden rounded-xl border border-[#C5932C]/35 bg-[#090705] h-[380px] sm:h-[460px] lg:h-[520px]">
+          {/* Left 7 cols: Adaptive studio showcase (dark editorial for ensemble, clinical-white packshot studio for isolated vial & carton) */}
+          <div
+            className={`lg:col-span-7 relative flex items-center justify-center overflow-hidden rounded-xl border h-[400px] sm:h-[470px] lg:h-[520px] ${
+              activeView === 'pair'
+                ? 'border-[#C5932C]/35 bg-[#090705]'
+                : 'border-[#DFC48C] bg-white'
+            }`}
+          >
             {!imageError[currentView.imageSrc] ? (
               <img
                 key={currentView.imageSrc}
@@ -82,29 +88,46 @@ export function PackagingSection({ content }: PackagingSectionProps) {
                 onError={() =>
                   setImageError((prev) => ({ ...prev, [currentView.imageSrc]: true }))
                 }
-                className={`h-full w-full transition-opacity duration-300 ${
+                className={
                   activeView === 'pair'
-                    ? 'object-cover object-center'
-                    : 'object-contain object-center pb-14 pt-2'
-                }`}
+                    ? 'h-full w-full object-contain object-center pb-14 pt-2 transition-opacity duration-300'
+                    : 'max-h-[290px] sm:max-h-[310px] w-auto object-contain object-center -mt-12 mix-blend-multiply transition-opacity duration-300'
+                }
               />
             ) : (
               <div className="flex h-full min-h-[340px] w-full flex-col items-center justify-center bg-gradient-to-br from-[#1C140D] to-[#0B0805] p-8 text-center">
-                <span className="font-display italic font-bold text-3xl text-gold-hero">
-                  TZ15®
-                </span>
-                <p className="mt-2 font-editorial text-sm text-[#D7CEBE]">
+                <img
+                  src="/assets/aistudio/logo_adf653fa.png"
+                  alt="TZ15®"
+                  referrerPolicy="no-referrer"
+                  className="h-9 w-auto object-contain"
+                />
+                <p className="mt-3 font-editorial text-sm text-[#D7CEBE]">
                   {currentView.title}
                 </p>
               </div>
             )}
 
-            {/* Subtle studio caption scrim at bottom */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#090705]/90 via-[#090705]/45 to-transparent px-6 py-5">
-              <p className="font-display font-medium text-[1.15rem] text-[#FAF5EB]">
+            {/* Studio caption footer bar matching dark/light backdrop */}
+            <div
+              className={`pointer-events-none absolute inset-x-0 bottom-0 px-6 py-4 ${
+                activeView === 'pair'
+                  ? 'bg-gradient-to-t from-[#090705]/95 via-[#090705]/70 to-transparent'
+                  : 'border-t border-[#E6D3AA] bg-[#FAF6EE]/95'
+              }`}
+            >
+              <p
+                className={`font-display font-medium text-[1.12rem] ${
+                  activeView === 'pair' ? 'text-[#FAF5EB]' : 'text-[#1C1611]'
+                }`}
+              >
                 {currentView.title}
               </p>
-              <p className="mt-0.5 font-mono-tabular text-[0.78rem] text-[#DFB864]">
+              <p
+                className={`mt-0.5 font-mono-tabular text-[0.78rem] ${
+                  activeView === 'pair' ? 'text-[#DFB864]' : 'text-[#8C5E14]'
+                }`}
+              >
                 {currentView.dimensions}
               </p>
             </div>

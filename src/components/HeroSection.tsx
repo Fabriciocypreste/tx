@@ -30,27 +30,43 @@ export function HeroSection({ content, onNavigate }: HeroSectionProps) {
 
   return (
     <section id="inicio" className="relative w-full">
-      {/* Dark obsidian & gold studio stage faithfully framing the TZ15 vial & carton */}
+      {/* Dark obsidian & gold studio stage faithfully framing the official TZ15 banner */}
       <div className="relative w-full overflow-hidden bg-[#0B0805]">
-        {/* Desktop & Tablet full-bleed studio photography */}
-        <div className="relative mx-auto max-w-[1600px]">
-          <img
-            src="/assets/tz15-hero-stage.jpg"
-            alt={content.hero.imageAlt}
-            referrerPolicy="no-referrer"
-            className="hidden md:block w-full h-[520px] lg:h-[580px] xl:h-[600px] object-cover object-[68%_center] lg:object-center select-none"
-          />
+        {/* Ambient golden studio accent on top-left matching reference lighting */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 -top-24 h-72 w-96 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(218,165,64,0.28)_0%,rgba(165,112,28,0.08)_48%,transparent_72%)] blur-xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090705] via-transparent to-transparent"
+        />
 
-          {/* Subtle measured left-side studio vignette so background behind copy is velvety smooth */}
-          <div
-            aria-hidden="true"
-            className="hidden md:block pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0705]/90 via-[#0C0906]/55 to-transparent lg:from-[#0A0705]/75 lg:via-[#0C0906]/25"
-          />
+        <div className="relative mx-auto max-w-[1440px]">
+          {/* Right-anchored official studio banner positioned cleanly clear of left headline */}
+          <div className="hidden md:block relative ml-auto w-[52%] lg:w-[53%] h-[520px] lg:h-[580px] xl:h-[600px]">
+            <img
+              src="/assets/aistudio/banner_0ba25f35.webp"
+              alt={content.hero.imageAlt}
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover object-[28%_center] lg:object-left select-none"
+            />
+            {/* Narrow left-edge studio feather that ends before the amber vial so the vial stays 100% luminous */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 lg:w-14 bg-gradient-to-r from-[#0B0805] via-[#0B0805]/60 to-transparent"
+            />
+            {/* Subtle right-edge depth blend */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#0B0805]/65 to-transparent"
+            />
+          </div>
 
           {/* Content overlay on desktop/tablet */}
           <div className="md:absolute md:inset-0 flex items-center">
             <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12 py-12 md:py-0">
-              <div className="max-w-[580px] lg:max-w-[650px]">
+              <div className="max-w-[560px] lg:max-w-[635px]">
                 {/* Kicker + tapering gold line */}
                 <div className="flex items-center gap-4 mb-5">
                   <p className="font-editorial text-[0.74rem] sm:text-[0.8rem] tracking-[0.2em] text-[#DFB864] uppercase">
@@ -95,10 +111,10 @@ export function HeroSection({ content, onNavigate }: HeroSectionProps) {
               {/* Mobile-dedicated clean product photography showcase below copy */}
               <div className="mt-8 md:hidden overflow-hidden rounded-xl border border-[#D4AF5A]/30 bg-[#120D09]">
                 <img
-                  src="/assets/tz15-packaging-pair.jpg"
+                  src="/assets/aistudio/banner_0ba25f35.webp"
                   alt={content.hero.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="w-full h-[270px] object-cover object-center"
+                  className="w-full h-[250px] object-cover object-center"
                 />
               </div>
             </div>

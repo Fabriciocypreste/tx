@@ -71,10 +71,13 @@ export function Header({
             className="inline-flex items-start whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B68327] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F1E7] rounded-sm"
             aria-label="TZ15®"
           >
-            <span className="font-display font-lining italic font-bold text-[2.05rem] sm:text-[2.4rem] leading-none tracking-[-0.025em] text-gold-metallic pr-0.5">
-              TZ15
-            </span>
-            <span className="font-editorial text-[0.78rem] font-semibold text-[#96681B] mt-0.5 leading-none">
+            <img
+              src="/assets/aistudio/logo_adf653fa.png"
+              alt="TZ15"
+              referrerPolicy="no-referrer"
+              className="h-7 sm:h-9 w-auto object-contain select-none"
+            />
+            <span className="font-editorial text-[0.76rem] font-semibold text-[#96681B] -mt-0.5 ml-0.5 leading-none">
               ®
             </span>
           </a>

@@ -125,9 +125,22 @@ export function IdentitySection({ content }: IdentitySectionProps) {
                   <p className="font-editorial text-[0.8rem] text-[#8C5E14] font-medium">
                     {identitySection.typographyRoles.displayLabel}
                   </p>
-                  <p className="mt-2 font-display font-lining italic font-bold text-[1.9rem] leading-tight text-gold-metallic">
-                    {identitySection.typographyRoles.displaySample}
-                  </p>
+                  <div className="mt-2.5 flex items-baseline gap-2.5 flex-wrap">
+                    <span className="inline-flex items-start">
+                      <img
+                        src="/assets/aistudio/logo_adf653fa.png"
+                        alt="TZ15"
+                        referrerPolicy="no-referrer"
+                        className="h-7 w-auto object-contain"
+                      />
+                      <span className="font-editorial text-[0.65rem] font-semibold text-[#96681B] -mt-0.5 ml-0.5">
+                        ®
+                      </span>
+                    </span>
+                    <span className="font-display font-medium text-[1.55rem] leading-tight text-[#1C1611]">
+                      Tirzepatida
+                    </span>
+                  </div>
                   <p className="mt-2 font-editorial text-[0.82rem] text-[#5C4F41]">
                     {identitySection.typographyRoles.displayMeta}
                   </p>

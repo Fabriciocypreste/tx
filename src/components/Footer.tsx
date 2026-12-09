@@ -21,10 +21,13 @@ export function Footer({ content, onNavigate }: FooterProps) {
             className="inline-flex items-start whitespace-nowrap shrink-0"
             aria-label="TZ15®"
           >
-            <span className="font-display font-lining italic font-bold text-[1.95rem] leading-none tracking-[-0.025em] text-gold-metallic pr-0.5">
-              TZ15
-            </span>
-            <span className="font-editorial text-[0.7rem] font-semibold text-[#96681B] mt-0.5 leading-none">
+            <img
+              src="/assets/aistudio/logo_adf653fa.png"
+              alt="TZ15"
+              referrerPolicy="no-referrer"
+              className="h-7 w-auto object-contain select-none"
+            />
+            <span className="font-editorial text-[0.7rem] font-semibold text-[#96681B] -mt-0.5 ml-0.5 leading-none">
               ®
             </span>
           </a>
