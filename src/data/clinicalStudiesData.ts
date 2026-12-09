@@ -67,7 +67,7 @@ export const CLINICAL_STUDIES_TRANSLATIONS: Record<
     attributionBannerTitle:
       'Separação institucional: estudos da molécula vs. marca TZ15®',
     attributionBannerBody:
-      'Os dados abaixo foram extraídos de publicações científicas independentes sobre medicamentos aprovados à base de tirzepatida (NEJM, 2021–2022). Esses resultados não pertencem nem devem ser atribuídos à marca conceitual TZ15®. A resposta clínica varia individualmente e não é garantida.',
+      'Os dados abaixo foram extraídos de publicações científicas independentes sobre medicamentos aprovados à base de tirzepatida (NEJM, 2021–2022). Esses resultados não pertencem nem devem ser atribuídos à marca TZ15®. A resposta clínica varia individualmente e não é garantida.',
     chartHint: 'Selecione uma coluna do gráfico para inspecionar o contexto clínico do grupo estudado',
     selectedBarLabel: 'Grupo selecionado no estudo',
     methodologyHeading: 'Nota metodológica',
@@ -196,7 +196,7 @@ export const CLINICAL_STUDIES_TRANSLATIONS: Record<
     captions: {
       molecularTag: 'Fig. 01 · Ilustração molecular',
       molecularCaption:
-        'Representação tridimensional conceitual da interação estrutural de um peptídeo incretínico dual com receptores GIP e GLP-1.',
+        'Representação tridimensional ilustrativa da interação estrutural de um peptídeo incretínico dual com receptores GIP e GLP-1.',
       labTag: 'Fig. 02 · Pesquisa científica',
       labCaption:
         'Ambiente de pesquisa biomédica e análise laboratorial: a base metodológica do conhecimento farmacológico contemporâneo.',
@@ -220,7 +220,7 @@ export const CLINICAL_STUDIES_TRANSLATIONS: Record<
     attributionBannerTitle:
       'Separación institucional: estudios de la molécula frente a TZ15®',
     attributionBannerBody:
-      'Los datos presentados provienen de publicaciones científicas independientes sobre medicamentos aprobados con tirzepatida (NEJM, 2021–2022). No corresponden ni deben atribuirse a la marca conceptual TZ15®. Los resultados varían individualmente y no están garantizados.',
+      'Los datos presentados provienen de publicaciones científicas independientes sobre medicamentos aprobados con tirzepatida (NEJM, 2021–2022). No corresponden ni deben atribuirse a la marca TZ15®. Los resultados varían individualmente y no están garantizados.',
     chartHint: 'Seleccione una barra del gráfico para consultar el detalle clínico del grupo estudiado',
     selectedBarLabel: 'Grupo seleccionado en el ensayo',
     methodologyHeading: 'Nota metodológica',
@@ -373,7 +373,7 @@ export const CLINICAL_STUDIES_TRANSLATIONS: Record<
     attributionBannerTitle:
       'Institutionelle Abgrenzung: Wirkstoff-Studien vs. Marke TZ15®',
     attributionBannerBody:
-      'Die folgenden Kennzahlen stammen aus unabhängigen wissenschaftlichen Publikationen zu zugelassenen tirzepatidhaltigen Arzneimitteln (NEJM, 2021–2022). Sie gelten nicht für die Konzeptmarke TZ15®. Therapieergebnisse variieren individuell und sind nicht garantiert.',
+      'Die folgenden Kennzahlen stammen aus unabhängigen wissenschaftlichen Publikationen zu zugelassenen tirzepatidhaltigen Arzneimitteln (NEJM, 2021–2022). Sie gelten nicht für die Marke TZ15®. Therapieergebnisse variieren individuell und sind nicht garantiert.',
     chartHint: 'Wählen Sie eine Säule im Diagramm, um den Studienkontext der jeweiligen Gruppe anzuzeigen',
     selectedBarLabel: 'Ausgewählte Studiengruppe',
     methodologyHeading: 'Methodischer Hinweis',
@@ -502,7 +502,7 @@ export const CLINICAL_STUDIES_TRANSLATIONS: Record<
     captions: {
       molecularTag: 'Abb. 01 · Molekulare Illustration',
       molecularCaption:
-        'Dreidimensionale Konzeptdarstellung der dualen Interaktion eines Inkretinpeptids mit GIP- und GLP-1-Rezeptoren.',
+        'Dreidimensionale Darstellung der dualen Interaktion eines Inkretinpeptids mit GIP- und GLP-1-Rezeptoren.',
       labTag: 'Abb. 02 · Wissenschaftliche Forschung',
       labCaption:
         'Biomedizinische Laborforschung und analytische Präzision als Grundlage evidenzbasierter Pharmakologie.',

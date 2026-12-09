@@ -186,18 +186,18 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       languageLabel: 'Selecionar idioma',
     },
     hero: {
-      kicker: 'Dossiê Editorial Científico · Estudo Privado TZ15®',
+      kicker: 'TZ15® · Editorial Científico',
       motto: 'Ciência, conhecimento e cuidado.',
       headlinePrefix: 'Ciência, ',
       headlineEmphasis: 'conhecimento',
       headlineLineTwo: 'e cuidado.',
-      subtitleLineOne: 'Apresentação informativa sobre a molécula tirzepatida,',
-      subtitleLineTwo: 'integrada ao estudo privado de design da marca TZ15®.',
-      footnote: 'Conteúdo educativo independente · Proposta privada de design TZ15®',
+      subtitleLineOne: 'Informação científica clara e equilibrada sobre a tirzepatida,',
+      subtitleLineTwo: 'seu mecanismo de ação, evidências clínicas e segurança no cuidado médico.',
+      footnote: 'Conteúdo científico educativo · Uso sob prescrição e acompanhamento médico',
       primaryCta: 'Explorar a Tirzepatida',
-      secondaryCta: 'Estudo de Design TZ15®',
+      secondaryCta: 'Guia de Aplicação',
       imageAlt:
-        'Frasco-ampola âmbar TZ15® Tirzepatida 15 mg/0,7 ml com tampa dourada ao lado do cartucho branco e ouro sobre superfície de mármore escuro.',
+        'Apresentação institucional TZ15® Tirzepatida 15 mg/0,7 ml.',
     },
     pillars: {
       identity: {
@@ -205,8 +205,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
         description: 'Informação equilibrada sobre a tirzepatida baseada em Anvisa, EMA e estudos publicados.',
       },
       packaging: {
-        title: 'Sistema de Embalagens TZ15®',
-        description: 'Proposta conceitual integrada de frasco âmbar e cartucho para avaliação privada.',
+        title: 'Guia de Aplicação',
+        description: 'Tutoriais passo a passo sobre caneta injetora, rodízio subcutâneo e descarte seguro.',
       },
       technical: {
         title: 'Acompanhamento Médico',
@@ -470,8 +470,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
     },
     footer: {
       disclaimer:
-        'Material de estudo visual conceitual destinado exclusivamente à apresentação privada e avaliação estratégica do cliente.',
-      copyright: '© TZ15® · GF® — Apresentação Privada',
+        'Conteúdo informativo de caráter educativo sobre a tirzepatida, fundamentado em literatura científica e documentos regulatórios oficiais. Não substitui consulta, diagnóstico, prescrição médica ou a leitura integral da bula.',
+      copyright: '© TZ15® · Editorial Científico',
     },
   },
 
@@ -493,18 +493,18 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       languageLabel: 'Seleccionar idioma',
     },
     hero: {
-      kicker: 'Dosier Editorial Científico · Estudio Privado TZ15®',
+      kicker: 'TZ15® · Editorial Científico',
       motto: 'Ciencia, conocimiento y cuidado.',
       headlinePrefix: 'Ciencia, ',
       headlineEmphasis: 'conocimiento',
       headlineLineTwo: 'y cuidado.',
-      subtitleLineOne: 'Presentación informativa sobre la molécula tirzepatida,',
-      subtitleLineTwo: 'integrada al estudio privado de diseño de la marca TZ15®.',
-      footnote: 'Contenido educativo independiente · Propuesta privada de diseño TZ15®',
+      subtitleLineOne: 'Información científica clara y equilibrada sobre la tirzepatida,',
+      subtitleLineTwo: 'su mecanismo de acción, evidencia clínica y seguridad bajo seguimiento médico.',
+      footnote: 'Contenido científico educativo · Uso bajo prescripción y seguimiento médico',
       primaryCta: 'Explorar la Tirzepatida',
-      secondaryCta: 'Estudio de Diseño TZ15®',
+      secondaryCta: 'Guía de Aplicación',
       imageAlt:
-        'Vial de vidrio ámbar TZ15® Tirzepatida 15 mg/0,7 ml con tapa dorada junto al estuche blanco y oro sobre mármol oscuro.',
+        'Presentación institucional TZ15® Tirzepatida 15 mg/0,7 ml.',
     },
     pillars: {
       identity: {
@@ -512,8 +512,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
         description: 'Información equilibrada sobre la tirzepatida respaldada por Anvisa, EMA y ensayos publicados.',
       },
       packaging: {
-        title: 'Sistema de Envases TZ15®',
-        description: 'Propuesta conceptual integrada de vial ámbar y estuche para evaluación privada.',
+        title: 'Guía de Aplicación',
+        description: 'Tutoriales paso a paso sobre pluma inyectora, rotación subcutánea y desecho seguro.',
       },
       technical: {
         title: 'Seguimiento Médico',
@@ -777,8 +777,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
     },
     footer: {
       disclaimer:
-        'Material de estudio visual conceptual destinado exclusivamente a la presentación privada y evaluación estratégica del cliente.',
-      copyright: '© TZ15® · GF® — Presentación Privada',
+        'Contenido informativo de carácter educativo sobre la tirzepatida, respaldado en literatura científica y documentos regulatorios oficiales. No sustituye la consulta, el diagnóstico, la prescripción médica ni la lectura íntegra del prospecto.',
+      copyright: '© TZ15® · Editorial Científico',
     },
   },
 
@@ -800,18 +800,18 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       languageLabel: 'Sprache auswählen',
     },
     hero: {
-      kicker: 'Wissenschaftliches Dossier · Private Designstudie TZ15®',
+      kicker: 'TZ15® · Wissenschaftliches Editorial',
       motto: 'Wissenschaft, Wissen und Fürsorge.',
       headlinePrefix: 'Wissenschaft, ',
       headlineEmphasis: 'Wissen',
       headlineLineTwo: 'und Fürsorge.',
-      subtitleLineOne: 'Sachliche Information zum Wirkstoff Tirzepatid,',
-      subtitleLineTwo: 'verbunden mit der privaten Designstudie der Marke TZ15®.',
-      footnote: 'Unabhängige Fachinformation · Private Designkonzept-Studie TZ15®',
+      subtitleLineOne: 'Fundierte, ausgewogene Fachinformation zu Tirzepatid,',
+      subtitleLineTwo: 'Wirkmechanismus, klinischer Evidenz und Sicherheit in der ärztlichen Begleitung.',
+      footnote: 'Medizinische Fachinformation · Anwendung nur nach ärztlicher Verordnung',
       primaryCta: 'Tirzepatid entdecken',
-      secondaryCta: 'Designstudie TZ15®',
+      secondaryCta: 'Anwendungsleitfaden',
       imageAlt:
-        'TZ15® Tirzepatida 15 mg/0,7 ml Braunglas-Fläschchen mit goldener Kappe neben weiß-goldener Faltschachtel auf dunklem Marmor.',
+        'Institutionelle Darstellung TZ15® Tirzepatid 15 mg/0,7 ml.',
     },
     pillars: {
       identity: {
@@ -819,8 +819,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
         description: 'Ausgewogene Information zu Tirzepatid nach Anvisa, EMA und Peer-Review-Studien.',
       },
       packaging: {
-        title: 'Verpackungssystem TZ15®',
-        description: 'Integrierte Konzeptstudie aus Braunglas-Fläschchen und Faltschachtel.',
+        title: 'Anwendungsleitfaden',
+        description: 'Schritt-für-Schritt-Guides zu Injektionspen, Injektionsstellen-Rotation und Entsorgung.',
       },
       technical: {
         title: 'Ärztliche Begleitung',
@@ -1084,8 +1084,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
     },
     footer: {
       disclaimer:
-        'Visuelle Konzeptstudie ausschließlich für die private Präsentation und strategische Kundenbewertung.',
-      copyright: '© TZ15® · GF® — Private Präsentation',
+        'Medizinisch-wissenschaftliche Fachinformation zu Tirzepatid auf Grundlage veröffentlichter Studien und behördlicher Dokumente. Ersetzt weder ärztliche Beratung, Diagnose oder Verordnung noch die vollständige Gebrauchsinformation.',
+      copyright: '© TZ15® · Wissenschaftliches Editorial',
     },
   },
 };

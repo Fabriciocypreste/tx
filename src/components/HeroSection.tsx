@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDownRight, Pause, Play, PlayCircle, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { LanguageCode, SiteContent } from '../data/translations';
-import { CartonPillarIcon, DiamondPillarIcon, ShieldPillarIcon } from './Icons';
+import { DiamondPillarIcon, ShieldPillarIcon } from './Icons';
 import { GoldRuleReveal, StaggerGroup, StaggerItem } from './Reveal';
 
 const HERO_EASE = [0.16, 1, 0.3, 1] as const;
@@ -112,8 +112,8 @@ export function HeroSection({
       description: content.pillars.identity.description,
     },
     {
-      id: 'embalagens',
-      icon: CartonPillarIcon,
+      id: 'guia-aplicacao',
+      icon: PlayCircle,
       title: content.pillars.packaging.title,
       description: content.pillars.packaging.description,
     },
@@ -239,7 +239,7 @@ export function HeroSection({
 
                 <button
                   type="button"
-                  onClick={() => onNavigate('embalagens')}
+                  onClick={() => onNavigate('guia-aplicacao')}
                   className="inline-flex min-h-[46px] items-center rounded-lg border border-[#C5932C]/55 bg-[#0B0805]/55 backdrop-blur-[2px] px-5 py-2.5 font-editorial text-[0.95rem] font-medium text-[#EED7A1] transition-colors duration-200 hover:border-[#E8C778] hover:bg-[#1B140E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C778] whitespace-nowrap cursor-pointer"
                 >
                   {content.hero.secondaryCta}
@@ -371,7 +371,7 @@ export function HeroSection({
                     className="group flex h-full w-full items-center gap-4 sm:gap-5 rounded-xl border border-[#DFC48C] bg-[#FBF7F0] px-5 py-5 text-left shadow-[0_3px_14px_rgba(140,94,20,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5932C] hover:bg-[#FDFBF6] hover:shadow-[0_10px_26px_rgba(140,94,20,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B68327] cursor-pointer"
                   >
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#B37E1E] transition-transform duration-200 group-hover:scale-105">
-                      <IconComponent className="h-10 w-10" />
+                      <IconComponent className="h-9 w-9" strokeWidth={1.35} />
                     </div>
                     <div className="min-w-0">
                       <h2 className="font-display font-semibold text-[1.12rem] lg:text-[1.18rem] leading-snug text-[#1C1611] group-hover:text-[#7E5210] transition-colors">

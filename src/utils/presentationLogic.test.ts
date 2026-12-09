@@ -217,3 +217,45 @@ test('post-prescription tutorial helpers build QR deep-links, bound progress, an
   assert.equal(getNextRotationZone('thigh'), 'upper-arm');
   assert.equal(getNextRotationZone('upper-arm'), 'abdomen');
 });
+
+test('rendered editorial copy across PT, ES, and DE omits design-study and private-concept meta language', () => {
+  const forbidden = /estudo privado|estudo de design|estudo conceitual|estudo visual conceitual|designstudie|estudio privado de diseño|estudio conceptual|proposta privada de design|apresentação privada/i;
+  for (const code of ['pt', 'es', 'de'] as const) {
+    const site = getSiteContent(code);
+    const medical = getMedicalContent(code);
+    const clinical = getClinicalStudiesContent(code);
+    const enhancements = getEditorialEnhancements(code);
+    const tutorials = getApplicationTutorialsContent(code);
+
+    const renderedText = [
+      site.hero.kicker,
+      site.hero.subtitleLineOne,
+      site.hero.subtitleLineTwo,
+      site.hero.footnote,
+      site.hero.secondaryCta,
+      site.pillars.identity.title,
+      site.pillars.identity.description,
+      site.pillars.packaging.title,
+      site.pillars.packaging.description,
+      site.pillars.technical.title,
+      site.pillars.technical.description,
+      site.footer.disclaimer,
+      site.footer.copyright,
+      medical.overview.distinctionTitle,
+      medical.overview.distinctionBody,
+      medical.references.brandSeparationBody,
+      clinical.attributionBannerBody,
+      enhancements.footerPremium.colophonKicker,
+      enhancements.footerPremium.editorialSummary,
+      tutorials.postPrescriptionBannerBody,
+      tutorials.qrCard.kicker,
+      tutorials.qrCard.packagingOriginNote,
+    ].join(' | ');
+
+    assert.equal(
+      forbidden.test(renderedText),
+      false,
+      `Found leftover design-study phrase in locale "${code}"`
+    );
+  }
+});

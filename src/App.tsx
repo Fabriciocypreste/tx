@@ -14,7 +14,6 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { IndicationsSection } from './components/IndicationsSection';
 import { MechanismInfographicSection } from './components/MechanismInfographicSection';
-import { PackagingSection } from './components/PackagingSection';
 import { SafetyMedicalSection } from './components/SafetyMedicalSection';
 import { TirzepatideOverviewSection } from './components/TirzepatideOverviewSection';
 import type { LanguageCode } from './data/translations';
@@ -132,7 +131,6 @@ export default function App() {
       'seguranca',
       'faq',
       'guia-aplicacao',
-      'embalagens',
     ];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -226,10 +224,6 @@ export default function App() {
             language={language}
             tutorials={tutorials}
             arrivedViaQr={arrivedViaQr}
-          />
-          <PackagingSection
-            content={content}
-            packagingZoom={enhancements.packagingZoom}
           />
         </main>
         <Footer

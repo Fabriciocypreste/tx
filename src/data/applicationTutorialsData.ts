@@ -106,7 +106,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
     postPrescriptionBannerTitle:
       'Material exclusivo de apoio pós-prescrição médica',
     postPrescriptionBannerBody:
-      'Este guia educativo tem finalidade informativa e não substitui o treinamento prático com o médico ou farmacêutico nem a leitura integral das instruções de uso da bula do medicamento prescrito. Os elementos visuais da marca TZ15® representam estudo conceitual privado.',
+      'Este guia educativo tem finalidade informativa e não substitui o treinamento prático com o médico ou farmacêutico nem a leitura integral das instruções de uso da bula do medicamento prescrito.',
     qrArrivalNotice:
       'Acesso direto pós-prescrição via QR Code da embalagem ativado.',
     playerLabels: {
@@ -133,7 +133,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
         totalSeconds: 220,
         imageKey: 'tutorialInjectorPen',
         imageAlt:
-          'Caneta injetora subcutânea conceitual em acabamento marfim e dourado acetinado sobre pedra escura ao lado de gaze estéril.',
+          'Caneta injetora subcutânea sobre superfície clínica ao lado de gaze estéril.',
         keyTakeaway:
           'Nunca reutilize agulhas ou dispositivos de uso único e nunca compartilhe a caneta com outra pessoa.',
         steps: [
@@ -266,7 +266,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
         totalSeconds: 135,
         imageKey: 'tutorialSharpsDisposal',
         imageAlt:
-          'Coletor rígido perfurocortante em acabamento âmbar-dourado e grafite sobre bancada clínica iluminada por luz natural.',
+          'Coletor rígido para descarte de perfurocortantes sobre bancada clínica iluminada por luz natural.',
         keyTakeaway:
           'Perfurocortantes nunca devem ser jogados no lixo doméstico comum nem na coleta reciclável.',
         steps: [
@@ -385,10 +385,10 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
       ],
     },
     qrCard: {
-      kicker: 'Acesso via Embalagem · Conceito TZ15®',
+      kicker: 'Acesso via Embalagem · TZ15®',
       title: 'QR Code Pós-Prescrição',
       description:
-        'Projetado para constar na face lateral do cartucho, conectando o paciente diretamente a estes tutoriais educativos no celular após a orientação médica.',
+        'Acesso rápido via QR Code impresso na embalagem para abrir diretamente estes tutoriais educativos no celular após a orientação médica.',
       scanCaption: 'Aponte a câmera para abrir diretamente os tutoriais',
       copyLinkLabel: 'Copiar link direto',
       copiedLabel: 'Link copiado',
@@ -398,18 +398,18 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
       modalSubtitle:
         'Escaneie com a câmera do smartphone para abrir diretamente os guias passo a passo de aplicação, rodízio subcutâneo e descarte seguro.',
       packagingOriginNote:
-        'Conceito editorial de embalagem conectada · Uso educativo pós-prescrição',
+        'Acesso digital via QR Code da embalagem · Apoio educativo pós-prescrição',
     },
     footerShortcutLabel: 'Vídeos tutoriais pós-prescrição (QR)',
   },
   es: {
     indexLabel: '08. Apoyo Post-Prescripción · Videos Tutoriales de Aplicación',
     title: 'Guías visuales paso a paso para una aplicación segura y eliminación correcta',
-    lead: 'Recorridos educativos interactivos diseñados para pacientes bajo seguimiento médico, centrados en el uso adecuado de la pluma inyectora, la rotación subcutánea y el desecho seguro de punzocortantes.',
+    lead: 'Recorridos educativos interactivos para pacientes bajo seguimiento médico, centrados en el uso adecuado de la pluma inyectora, la rotación subcutánea y el desecho seguro de punzocortantes.',
     postPrescriptionBannerTitle:
       'Material exclusivo de apoyo tras prescripción médica',
     postPrescriptionBannerBody:
-      'Esta guía educativa tiene fines informativos y no sustituye la demostración práctica de su médico o farmacéutico ni la lectura completa de las instrucciones oficiales del medicamento prescrito. Los elementos gráficos TZ15® corresponden a un estudio conceptual privado.',
+      'Esta guía educativa tiene fines informativos y no sustituye la demostración práctica de su médico o farmacéutico ni la lectura completa de las instrucciones oficiales del medicamento prescrito.',
     qrArrivalNotice:
       'Acceso directo post-prescripción mediante QR del envase activado.',
     playerLabels: {
@@ -436,7 +436,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
         totalSeconds: 220,
         imageKey: 'tutorialInjectorPen',
         imageAlt:
-          'Pluma inyectora subcutánea conceptual en acabado marfil y oro cepillado sobre piedra oscura junto a gasa estéril.',
+          'Pluma inyectora subcutánea sobre superficie clínica junto a gasa estéril.',
         keyTakeaway:
           'Nunca reutilice agujas ni dispositivos de un solo uso y jamás comparta la pluma con otra persona.',
         steps: [
@@ -508,7 +508,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
         totalSeconds: 175,
         imageKey: 'tutorialRotationZones',
         imageAlt:
-          'Escultura anatómica translúcida 3D con contornos dorados señalando zonas subcutáneas en abdomen, muslo anterior y parte posterior del brazo.',
+          'Ilustración anatómica 3D señalando las zonas subcutáneas recomendadas en abdomen, muslo anterior y parte posterior del brazo.',
         keyTakeaway:
           'Cambie el punto exacto cada semana, incluso cuando elija la misma región anatómica.',
         steps: [
@@ -569,7 +569,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
         totalSeconds: 135,
         imageKey: 'tutorialSharpsDisposal',
         imageAlt:
-          'Contenedor rígido resistente a perforaciones para objetos punzocortantes en acabado ámbar dorado y grafito sobre encimera clínica.',
+          'Contenedor rígido resistente a perforaciones para objetos punzocortantes sobre encimera clínica.',
         keyTakeaway:
           'Los punzocortantes jamás deben desecharse en la basura doméstica ni en contenedores de reciclaje.',
         steps: [
@@ -688,10 +688,10 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
       ],
     },
     qrCard: {
-      kicker: 'Acceso desde el Envase · Concepto TZ15®',
+      kicker: 'Acceso desde el Envase · TZ15®',
       title: 'Código QR Post-Prescripción',
       description:
-        'Concebido para integrarse en el lateral del estuche, llevando al paciente directamente a estos tutoriales educativos en su móvil tras la consulta médica.',
+        'Acceso rápido mediante código QR en el envase para abrir directamente estos tutoriales educativos en el teléfono móvil tras la consulta médica.',
       scanCaption: 'Apunte la cámara para abrir directamente los tutoriales',
       copyLinkLabel: 'Copiar enlace directo',
       copiedLabel: 'Enlace copiado',
@@ -701,7 +701,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
       modalSubtitle:
         'Escanee con la cámara de su teléfono para abrir directamente las guías paso a paso de aplicación, rotación subcutánea y eliminación segura.',
       packagingOriginNote:
-        'Concepto editorial de envase conectado · Uso educativo post-prescripción',
+        'Acceso digital mediante QR del envase · Apoyo educativo post-prescripción',
     },
     footerShortcutLabel: 'Videos tutoriales post-prescripción (QR)',
   },
@@ -712,7 +712,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
     postPrescriptionBannerTitle:
       'Informationsangebot ausschließlich begleitend nach ärztlicher Verordnung',
     postPrescriptionBannerBody:
-      'Dieser Leitfaden dient der ergänzenden Orientierung und ersetzt weder die persönliche Einweisung durch Ärztin, Arzt oder Apotheke noch die offizielle Gebrauchsinformation des verordneten Arzneimittels. Visuelle Elemente der Marke TZ15® sind konzeptioneller Natur.',
+      'Dieser Leitfaden dient der ergänzenden Orientierung und ersetzt weder die persönliche Einweisung durch Ärztin, Arzt oder Apotheke noch die offizielle Gebrauchsinformation des verordneten Arzneimittels.',
     qrArrivalNotice:
       'Direktzugang nach Verordnung über Verpackungs-QR-Code aktiviert.',
     playerLabels: {
@@ -739,7 +739,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
         totalSeconds: 220,
         imageKey: 'tutorialInjectorPen',
         imageAlt:
-          'Konzeptioneller subkutaner Injektionspen in Elfenbein und gebürstetem Gold auf dunklem Stein neben steriler Kompresse.',
+          'Subkutaner Injektionspen auf klinischer Ablage neben steriler Kompresse.',
         keyTakeaway:
           'Nadeln oder Einwegpens niemals wiederverwenden und den Pen niemals mit anderen Personen teilen.',
         steps: [
@@ -872,7 +872,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
         totalSeconds: 135,
         imageKey: 'tutorialSharpsDisposal',
         imageAlt:
-          'Durchstichsicherer klinischer Abwurfbehälter in gedämpftem Goldbraun und Anthrazit auf einer hellen Natursteinablage.',
+          'Durchstichsicherer klinischer Abwurfbehälter für spitze Gegenstände auf einer klinischen Ablage.',
         keyTakeaway:
           'Spitze und scharfe medizinische Gegenstände gehören niemals lose in den Hausmüll oder das Recycling.',
         steps: [
@@ -991,10 +991,10 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
       ],
     },
     qrCard: {
-      kicker: 'Verpackungszugang · Konzept TZ15®',
+      kicker: 'Verpackungszugang · TZ15®',
       title: 'QR-Code nach Verordnung',
       description:
-        'Konzipiert für die Seitenfläche der Faltschachtel, um Patientinnen und Patienten nach der ärztlichen Einweisung direkt zu diesen Anleitungen zu führen.',
+        'Direkter Zugang über den QR-Code auf der Verpackung, um nach der ärztlichen Einweisung unmittelbar zu diesen Schritt-für-Schritt-Anleitungen zu gelangen.',
       scanCaption: 'Mit der Kamera scannen, um die Tutorials direkt zu öffnen',
       copyLinkLabel: 'Direktlink kopieren',
       copiedLabel: 'Link kopiert',
@@ -1004,7 +1004,7 @@ export const APPLICATION_TUTORIALS_TRANSLATIONS: Record<
       modalSubtitle:
         'Scannen Sie den Code mit Ihrem Smartphone, um direkt die Schritt-für-Schritt-Leitfäden für Anwendung, Rotation und sichere Entsorgung zu öffnen.',
       packagingOriginNote:
-        'Redaktionelles Verpackungskonzept · Begleitende Information nach Verordnung',
+        'Digitaler Zugang über Verpackungs-QR-Code · Begleitende Information nach Verordnung',
     },
     footerShortcutLabel: 'Anwendungs-Videotutorials (QR)',
   },

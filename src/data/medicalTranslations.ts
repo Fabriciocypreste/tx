@@ -149,9 +149,9 @@ export const MEDICAL_TRANSLATIONS: Record<LanguageCode, MedicalPresentationConte
       glp1Description:
         'Peptídeo semelhante ao glucagon-1 — atua na sinalização de saciedade, redução do apetite e controle glicêmico pós-prandial.',
       convergenceLabel: 'Regulação integrada da glicemia, do metabolismo e do apetite',
-      distinctionTitle: 'Distinção entre evidência científica e conceito de marca TZ15®',
+      distinctionTitle: 'Transparência entre evidência científica e informação institucional',
       distinctionBody:
-        'As informações científicas desta apresentação referem-se à substância tirzepatida com base em literatura revisada por pares e documentos públicos da Anvisa e da EMA. Os elementos visuais e estruturais da marca TZ15® constituem estudo conceitual privado, cuja documentação regulatória específica deverá ser confirmada antes de qualquer publicação.',
+        'As informações científicas deste portal referem-se exclusivamente à substância tirzepatida com base em literatura revisada por pares e documentos públicos da Anvisa e da EMA, sem atribuir resultados clínicos de medicamentos aprovados de terceiros à marca TZ15®.',
     },
     benefits: {
       indexLabel: 'Síntese Clínica · Potenciais benefícios',
@@ -454,7 +454,7 @@ export const MEDICAL_TRANSLATIONS: Record<LanguageCode, MedicalPresentationConte
       ],
       brandSeparationTitle: 'Nota de transparência: Tirzepatida vs. TZ15®',
       brandSeparationBody:
-        'As evidências científicas citadas referem-se à molécula tirzepatida em medicamentos aprovados pelas autoridades sanitárias. Esta apresentação é um estudo visual conceitual privado para a marca TZ15®; qualquer informação específica do produto, registro ou documentação regulatória da marca TZ15® deverá ser formalmente confirmada antes de eventual publicação.',
+        'As evidências científicas citadas referem-se à molécula tirzepatida em medicamentos aprovados pelas autoridades sanitárias e têm caráter exclusivamente educativo, não devendo ser atribuídas à marca TZ15® nem substituir a bula oficial ou a orientação médica.',
     },
   },
 
@@ -475,9 +475,9 @@ export const MEDICAL_TRANSLATIONS: Record<LanguageCode, MedicalPresentationConte
       glp1Description:
         'Péptido similar al glucagón tipo 1: participa en la señalización de saciedad, reducción del apetito y control glucémico posprandial.',
       convergenceLabel: 'Regulación integrada de la glucemia, el metabolismo y el apetito',
-      distinctionTitle: 'Distinción entre evidencia científica y concepto de marca TZ15®',
+      distinctionTitle: 'Transparencia entre evidencia científica e información institucional',
       distinctionBody:
-        'La información científica presentada corresponde a la sustancia tirzepatida según publicaciones revisadas por pares y documentos públicos de la Anvisa y la EMA. Los elementos visuales de TZ15® forman parte de un estudio conceptual privado cuya documentación específica deberá confirmarse antes de cualquier publicación.',
+        'La información científica de este portal corresponde exclusivamente a la sustancia tirzepatida según publicaciones revisadas por pares y documentos públicos de la Anvisa y la EMA, sin atribuir resultados clínicos de medicamentos de terceros a TZ15®.',
     },
     benefits: {
       indexLabel: 'Síntesis Clínica · Potenciales beneficios',
@@ -780,7 +780,7 @@ export const MEDICAL_TRANSLATIONS: Record<LanguageCode, MedicalPresentationConte
       ],
       brandSeparationTitle: 'Nota de diferenciación: Tirzepatida frente a TZ15®',
       brandSeparationBody:
-        'La evidencia científica citada corresponde a la molécula tirzepatida en medicamentos aprobados. Los elementos de la marca TZ15® constituyen una presentación conceptual privada cuya documentación específica deberá confirmarse antes de cualquier publicación.',
+        'La evidencia científica citada corresponde a la molécula tirzepatida en medicamentos aprobados con fines exclusivamente educativos, sin atribuir dichos resultados a TZ15® ni sustituir el prospecto oficial o la orientación médica.',
     },
   },
 
@@ -801,9 +801,9 @@ export const MEDICAL_TRANSLATIONS: Record<LanguageCode, MedicalPresentationConte
       glp1Description:
         'Glucagon-like Peptide-1 — unterstützt Sättigungssignale, Appetitregulation und die postprandiale Blutzuckerkontrolle.',
       convergenceLabel: 'Integrierte Regulation von Blutzucker, Stoffwechsel und Appetit',
-      distinctionTitle: 'Abgrenzung zwischen wissenschaftlicher Evidenz und Marke TZ15®',
+      distinctionTitle: 'Abgrenzung zwischen wissenschaftlicher Evidenz und Markeninformation',
       distinctionBody:
-        'Die dargestellten wissenschaftlichen Informationen beziehen sich allgemein auf den Wirkstoff Tirzepatid auf Grundlage von Peer-Review-Publikationen sowie öffentlichen Bewertungen von Anvisa und EMA. Alle markenspezifischen Angaben zu TZ15® dienen der privaten Konzeptpräsentation und müssen vor einer Veröffentlichung dokumentarisch bestätigt werden.',
+        'Die dargestellten wissenschaftlichen Informationen beziehen sich ausschließlich auf den Wirkstoff Tirzepatid auf Grundlage von Peer-Review-Publikationen sowie öffentlichen Bewertungen von Anvisa und EMA und übertragen keine klinischen Studiendaten auf TZ15®.',
     },
     benefits: {
       indexLabel: 'Klinische Übersicht · Potenzielle Vorteile',
@@ -1106,7 +1106,7 @@ export const MEDICAL_TRANSLATIONS: Record<LanguageCode, MedicalPresentationConte
       ],
       brandSeparationTitle: 'Hinweis zur Abgrenzung: Tirzepatid vs. TZ15®',
       brandSeparationBody:
-        'Die zitierten wissenschaftlichen Erkenntnisse beziehen sich allgemein auf den Wirkstoff Tirzepatid in zugelassenen Arzneimitteln. Diese Präsentation ist eine private visuelle Konzeptstudie für TZ15®; jede spezifische Produktdokumentation von TZ15® muss vor einer Veröffentlichung bestätigt werden.',
+        'Die zitierten wissenschaftlichen Erkenntnisse beziehen sich ausschließlich auf den Wirkstoff Tirzepatid in zugelassenen Arzneimitteln zu Informationszwecken; sie werden nicht TZ15® zugeschrieben und ersetzen weder Packungsbeilage noch ärztliche Beratung.',
     },
   },
 };

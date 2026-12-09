@@ -422,9 +422,9 @@ export const EDITORIAL_ENHANCEMENTS: Record<
       ],
     },
     footerPremium: {
-      colophonKicker: 'Dossiê Editorial Científico · Estudo Privado',
+      colophonKicker: 'TZ15® · Dossiê Editorial Científico',
       editorialSummary:
-        'Síntese educativa independente sobre a molécula tirzepatida, fundamentada em fontes regulatórias oficiais e integrada ao estudo privado de design TZ15®.',
+        'Síntese educativa independente sobre a molécula tirzepatida, fundamentada em literatura revisada por pares e documentos públicos de autoridades regulatórias.',
       navigationHeading: 'Índice do Dossiê',
       resourcesHeading: 'Ferramentas & Fontes',
       referencesHeading: 'Referências Oficiais',
@@ -734,9 +734,9 @@ export const EDITORIAL_ENHANCEMENTS: Record<
       ],
     },
     footerPremium: {
-      colophonKicker: 'Dossier Editorial Científico · Estudio Privado',
+      colophonKicker: 'TZ15® · Dossier Editorial Científico',
       editorialSummary:
-        'Síntesis educativa independiente sobre la molécula tirzepatida, respaldada por fuentes regulatorias oficiales e integrada al estudio privado de diseño TZ15®.',
+        'Síntesis educativa independiente sobre la molécula tirzepatida, respaldada por literatura revisada por pares y documentos públicos de autoridades regulatorias.',
       navigationHeading: 'Índice del Dossier',
       resourcesHeading: 'Herramientas y Fuentes',
       referencesHeading: 'Referencias Oficiales',
@@ -1046,9 +1046,9 @@ export const EDITORIAL_ENHANCEMENTS: Record<
       ],
     },
     footerPremium: {
-      colophonKicker: 'Wissenschaftliches Dossier · Private Studie',
+      colophonKicker: 'TZ15® · Wissenschaftliches Dossier',
       editorialSummary:
-        'Unabhängige Fachinformation zum Wirkstoff Tirzepatid auf Grundlage offizieller Behördenquellen, verbunden mit der privaten Designstudie TZ15®.',
+        'Unabhängige medizinische Fachinformation zum Wirkstoff Tirzepatid auf Grundlage von Peer-Review-Literatur und offiziellen Behördendokumenten.',
       navigationHeading: 'Dossier-Verzeichnis',
       resourcesHeading: 'Werkzeuge & Quellen',
       referencesHeading: 'Offizielle Referenzen',

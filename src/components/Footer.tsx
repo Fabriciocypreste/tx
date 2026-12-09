@@ -62,7 +62,6 @@ export function Footer({
     { num: '05', id: 'seguranca', label: content.nav.safety },
     { num: '06', id: 'faq', label: content.nav.faq },
     { num: '07', id: 'guia-aplicacao', label: tutorialsShortcutLabel },
-    { num: '08', id: 'embalagens', label: footerPremium.packagingLinkLabel },
   ];
 
   const flattenedRefs = [
