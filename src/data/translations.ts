@@ -52,8 +52,15 @@ export interface TechnicalSpecRow {
 export interface SiteContent {
   metaTitle: string;
   nav: {
-    identity: string;
+    home: string;
+    tirzepatide: string;
+    mechanism: string;
+    clinicalStudies: string;
+    indications: string;
+    safety: string;
+    faq: string;
     packaging: string;
+    identity: string;
     information: string;
     menuOpenLabel: string;
     menuCloseLabel: string;
@@ -61,12 +68,15 @@ export interface SiteContent {
   };
   hero: {
     kicker: string;
+    motto: string;
     headlinePrefix: string;
     headlineEmphasis: string;
     headlineLineTwo: string;
     subtitleLineOne: string;
     subtitleLineTwo: string;
     footnote: string;
+    primaryCta: string;
+    secondaryCta: string;
     imageAlt: string;
   };
   pillars: {
@@ -159,42 +169,52 @@ export interface SiteContent {
 
 export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
   pt: {
-    metaTitle: 'TZ15® — Apresentação Privada | Estudo Visual Conceitual',
+    metaTitle: 'TZ15® — Ciência, Conhecimento e Cuidado | Editorial Científico',
     nav: {
-      identity: 'Identidade',
+      home: 'Início',
+      tirzepatide: 'Tirzepatida',
+      mechanism: 'Como funciona',
+      clinicalStudies: 'Estudos clínicos',
+      indications: 'Indicações',
+      safety: 'Segurança',
+      faq: 'FAQ',
       packaging: 'Embalagens',
+      identity: 'Identidade',
       information: 'Informações',
       menuOpenLabel: 'Abrir menu de navegação',
       menuCloseLabel: 'Fechar menu de navegação',
       languageLabel: 'Selecionar idioma',
     },
     hero: {
-      kicker: 'APRESENTAÇÃO PRIVADA • ESTUDO VISUAL',
-      headlinePrefix: 'Apresentação ',
-      headlineEmphasis: 'premium',
-      headlineLineTwo: 'para avaliação privada',
-      subtitleLineOne: 'Estudo visual conceitual do produto TZ15,',
-      subtitleLineTwo: 'desenvolvido para apresentação privada do cliente.',
-      footnote: 'Estudo conceitual para apresentação privada',
+      kicker: 'Dossiê Editorial Científico · Estudo Privado TZ15®',
+      motto: 'Ciência, conhecimento e cuidado.',
+      headlinePrefix: 'Ciência, ',
+      headlineEmphasis: 'conhecimento',
+      headlineLineTwo: 'e cuidado.',
+      subtitleLineOne: 'Apresentação informativa sobre a molécula tirzepatida,',
+      subtitleLineTwo: 'integrada ao estudo privado de design da marca TZ15®.',
+      footnote: 'Conteúdo educativo independente · Proposta privada de design TZ15®',
+      primaryCta: 'Explorar a Tirzepatida',
+      secondaryCta: 'Estudo de Design TZ15®',
       imageAlt:
         'Frasco-ampola âmbar TZ15® Tirzepatida 15 mg/0,7 ml com tampa dourada ao lado do cartucho branco e ouro sobre superfície de mármore escuro.',
     },
     pillars: {
       identity: {
-        title: 'Identidade Premium',
-        description: 'Linguagem visual sofisticada, com padrão farmacêutico de alto valor.',
+        title: 'Evidência Científica',
+        description: 'Informação equilibrada sobre a tirzepatida baseada em Anvisa, EMA e estudos publicados.',
       },
       packaging: {
-        title: 'Sistema de Embalagens',
-        description: 'Solução integrada de frasco e cartucho, com design funcional e elegante.',
+        title: 'Sistema de Embalagens TZ15®',
+        description: 'Proposta conceitual integrada de frasco âmbar e cartucho para avaliação privada.',
       },
       technical: {
-        title: 'Apresentação Técnica',
-        description: 'Informações visuais e estruturais para avaliação estratégica do cliente.',
+        title: 'Acompanhamento Médico',
+        description: 'Segurança clínica, critérios de indicação e decisão sempre compartilhada com o médico.',
       },
     },
     identitySection: {
-      indexLabel: '01. Identidade Visual',
+      indexLabel: 'Estudo Conceitual TZ15® · Identidade Visual',
       title: 'Direção de arte e arquitetura de marca',
       lead: 'Cada elemento cromático, tipográfico e tátil foi projetado para equilibrar rigor farmacêutico com distinção editorial de alto valor percebido.',
       paletteHeading: 'Sistema Cromático',
@@ -265,7 +285,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       ],
     },
     packagingSection: {
-      indexLabel: '02. Sistema de Embalagens',
+      indexLabel: 'Estudo Conceitual TZ15® · Sistema de Embalagens',
       title: 'Integração entre frasco primário e cartucho externo',
       lead: 'Explore individualmente os componentes do sistema TZ15® para avaliar proporções, leitura frontal de dosagem e acabamentos gráficos.',
       specLabels: {
@@ -283,14 +303,14 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           imageSrc: '/assets/aistudio/conjunto_d4fffc09.webp',
           imageAlt: 'Conjunto completo TZ15® com frasco âmbar e cartucho branco e dourado.',
           dimensions: 'Cartucho 42 × 42 × 78 mm · Frasco Ø 22 × 54 mm',
-          material: 'Cartão triplex 350 g/m² + Vidro borossilicato âmbar Tipo I',
-          finish: 'Hot-stamping ouro 24k, relevo seco e verniz fosco suave',
+          material: 'Cartão de alta gramatura + Frasco âmbar (especificação conceitual)',
+          finish: 'Hot-stamping dourado, relevo seco e verniz fosco suave',
           points: [
             {
               id: 'alignment',
               title: 'Alinhamento de Dosagem',
               detail: 'O bloco dourado de 15 mg/0,7 ml mantém leitura imediata na mesma linha visual nos dois suportes.',
-              spec: 'Contraste ≥ 7.2:1',
+              spec: 'Alta legibilidade',
             },
             {
               id: 'wave',
@@ -302,7 +322,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
               id: 'proportion',
               title: 'Proporção Ergonômica',
               detail: 'Berço interno calibrado protege o frasco durante transporte e valoriza a abertura.',
-              spec: 'Tolerância ± 0,3 mm',
+              spec: 'Estudo estrutural',
             },
           ],
         },
@@ -314,27 +334,27 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
             'Vidro âmbar fotoprotetor com tampa flip-off dourada metálica, colarinho em alumínio anodizado e rótulo clínico de alta definição.',
           imageSrc: '/assets/aistudio/frasco-ambar_9dba6f2c.webp',
           imageAlt: 'Detalhe aproximado do frasco-ampola âmbar TZ15® Tirzepatida 15 mg/0,7 ml.',
-          dimensions: 'Ø 22,0 mm × 54,5 mm (volume nominal 2 ml)',
-          material: 'Vidro borossilicato neutro âmbar Tipo I (USP)',
+          dimensions: 'Proporção conceitual de frasco-ampola',
+          material: 'Vidro âmbar fotoprotetor (especificação conceitual)',
           finish: 'Tampa metálica dourada fosca + selo alumínio prateado',
           points: [
             {
               id: 'cap',
               title: 'Tampa Flip-Off Dourada',
               detail: 'Acabamento metálico acetinado combinando com o dourado tipográfico do rótulo.',
-              spec: 'Ø 20 mm crimp',
+              spec: 'Acabamento metálico',
             },
             {
               id: 'glass',
               title: 'Proteção Fotossensível',
-              detail: 'Corpo em vidro âmbar escuro desenhado para preservar estabilidade visual e térmica.',
-              spec: 'Filtro UV 290–450 nm',
+              detail: 'Corpo em vidro âmbar escuro desenhado como proposta visual para formulações sensíveis à luz.',
+              spec: 'Vidro âmbar',
             },
             {
               id: 'label',
-              title: 'Rótulo BOPP Perolado',
-              detail: 'Resistente à refrigeração e condensação sem perda de aderência ou nitidez.',
-              spec: '2 °C a 8 °C',
+              title: 'Rótulo Perolado de Alta Nitidez',
+              detail: 'Proposta de rótulo envolvente desenhada para manter leitura clara sob diferentes condições de uso.',
+              spec: 'Estudo gráfico',
             },
           ],
         },
@@ -346,8 +366,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
             'Cartucho vertical em papel cartão marfim de alta gramatura com lacre superior em louro dourado e gravação lateral em relevo seco.',
           imageSrc: '/assets/aistudio/caixa_cfcf1a27.webp',
           imageAlt: 'Detalhe do cartucho externo branco e dourado TZ15® com selo de louro.',
-          dimensions: '42,0 mm × 42,0 mm × 78,0 mm',
-          material: 'Papel cartão farmacêutico 350 g/m² certificado FSC',
+          dimensions: 'Proporção conceitual de cartucho vertical',
+          material: 'Papel cartão de alta gramatura (especificação conceitual)',
           finish: 'Laminação soft-touch + hot-stamping ouro + alto-relevo',
           points: [
             {
@@ -373,7 +393,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       },
     },
     technicalSection: {
-      indexLabel: '03. Apresentação Técnica',
+      indexLabel: 'Estudo Conceitual TZ15® · Apresentação Técnica',
       title: 'Especificações estruturais e parecer do cliente',
       lead: 'Resumo técnico consolidado para revisão estratégica, aprovação de direção visual ou solicitação de ajustes finos antes da etapa produtiva.',
       tableHeading: 'Ficha de Especificação Visual',
@@ -456,42 +476,52 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
   },
 
   es: {
-    metaTitle: 'TZ15® — Presentación Privada | Estudio Visual Conceptual',
+    metaTitle: 'TZ15® — Ciencia, Conocimiento y Cuidado | Editorial Científico',
     nav: {
-      identity: 'Identidad',
+      home: 'Inicio',
+      tirzepatide: 'Tirzepatida',
+      mechanism: 'Cómo actúa',
+      clinicalStudies: 'Estudios clínicos',
+      indications: 'Indicaciones',
+      safety: 'Seguridad',
+      faq: 'FAQ',
       packaging: 'Envases',
+      identity: 'Identidad',
       information: 'Información',
       menuOpenLabel: 'Abrir menú de navegación',
       menuCloseLabel: 'Cerrar menú de navegación',
       languageLabel: 'Seleccionar idioma',
     },
     hero: {
-      kicker: 'PRESENTACIÓN PRIVADA • ESTUDIO VISUAL',
-      headlinePrefix: 'Presentación ',
-      headlineEmphasis: 'premium',
-      headlineLineTwo: 'para evaluación privada',
-      subtitleLineOne: 'Estudio visual conceptual del producto TZ15,',
-      subtitleLineTwo: 'desarrollado para presentación privada del cliente.',
-      footnote: 'Estudio conceptual para presentación privada',
+      kicker: 'Dosier Editorial Científico · Estudio Privado TZ15®',
+      motto: 'Ciencia, conocimiento y cuidado.',
+      headlinePrefix: 'Ciencia, ',
+      headlineEmphasis: 'conocimiento',
+      headlineLineTwo: 'y cuidado.',
+      subtitleLineOne: 'Presentación informativa sobre la molécula tirzepatida,',
+      subtitleLineTwo: 'integrada al estudio privado de diseño de la marca TZ15®.',
+      footnote: 'Contenido educativo independiente · Propuesta privada de diseño TZ15®',
+      primaryCta: 'Explorar la Tirzepatida',
+      secondaryCta: 'Estudio de Diseño TZ15®',
       imageAlt:
         'Vial de vidrio ámbar TZ15® Tirzepatida 15 mg/0,7 ml con tapa dorada junto al estuche blanco y oro sobre mármol oscuro.',
     },
     pillars: {
       identity: {
-        title: 'Identidad Premium',
-        description: 'Lenguaje visual sofisticado, con estándar farmacéutico de alto valor.',
+        title: 'Evidencia Científica',
+        description: 'Información equilibrada sobre la tirzepatida respaldada por Anvisa, EMA y ensayos publicados.',
       },
       packaging: {
-        title: 'Sistema de Envases',
-        description: 'Solución integrada de frasco y estuche, con diseño funcional y elegante.',
+        title: 'Sistema de Envases TZ15®',
+        description: 'Propuesta conceptual integrada de vial ámbar y estuche para evaluación privada.',
       },
       technical: {
-        title: 'Presentación Técnica',
-        description: 'Información visual y estructural para la evaluación estratégica del cliente.',
+        title: 'Seguimiento Médico',
+        description: 'Seguridad clínica, criterios de indicación y decisión siempre orientada por un médico.',
       },
     },
     identitySection: {
-      indexLabel: '01. Identidad Visual',
+      indexLabel: 'Estudio Conceptual TZ15® · Identidad Visual',
       title: 'Dirección de arte y arquitectura de marca',
       lead: 'Cada recurso cromático, tipográfico y táctil equilibra la precisión farmacéutica con una presencia editorial de alto valor percibido.',
       paletteHeading: 'Sistema Cromático',
@@ -562,7 +592,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       ],
     },
     packagingSection: {
-      indexLabel: '02. Sistema de Envases',
+      indexLabel: 'Estudio Conceptual TZ15® · Sistema de Envases',
       title: 'Integración de frasco primario y estuche exterior',
       lead: 'Explore cada componente del sistema TZ15® para revisar proporciones, legibilidad frontal de dosis y acabados gráficos.',
       specLabels: {
@@ -580,14 +610,14 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           imageSrc: '/assets/aistudio/conjunto_d4fffc09.webp',
           imageAlt: 'Conjunto completo TZ15® con vial ámbar y estuche blanco y dorado.',
           dimensions: 'Estuche 42 × 42 × 78 mm · Vial Ø 22 × 54 mm',
-          material: 'Cartulina triplex 350 g/m² + Vidrio borosilicato ámbar Tipo I',
-          finish: 'Estampado en oro 24k, golpe seco y barniz mate suave',
+          material: 'Cartulina de alto gramaje + Frasco ámbar (especificación conceptual)',
+          finish: 'Estampado dorado, golpe seco y barniz mate suave',
           points: [
             {
               id: 'alignment',
               title: 'Alineación de Dosificación',
               detail: 'El bloque dorado 15 mg/0,7 ml mantiene lectura inmediata a la misma altura visual.',
-              spec: 'Contraste ≥ 7.2:1',
+              spec: 'Alta legibilidad',
             },
             {
               id: 'wave',
@@ -599,7 +629,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
               id: 'proportion',
               title: 'Proporción Ergonómica',
               detail: 'Cuna interior calibrada que protege el frasco y eleva la experiencia de apertura.',
-              spec: 'Tolerancia ± 0,3 mm',
+              spec: 'Estudio estructural',
             },
           ],
         },
@@ -611,27 +641,27 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
             'Vidrio ámbar fotoprotector con tapa flip-off dorada metálica, casquillo de aluminio y etiqueta clínica de alta definición.',
           imageSrc: '/assets/aistudio/frasco-ambar_9dba6f2c.webp',
           imageAlt: 'Detalle del vial ámbar TZ15® Tirzepatida 15 mg/0,7 ml.',
-          dimensions: 'Ø 22,0 mm × 54,5 mm (volumen nominal 2 ml)',
-          material: 'Vidrio borosilicato neutro ámbar Tipo I (USP)',
+          dimensions: 'Proporción conceptual de vial',
+          material: 'Vidrio ámbar fotoprotector (especificación conceptual)',
           finish: 'Tapa metálica dorada mate + sello de aluminio plateado',
           points: [
             {
               id: 'cap',
               title: 'Tapa Flip-Off Dorada',
               detail: 'Acabado metálico cepillado en armonía con el tono dorado de la etiqueta.',
-              spec: 'Ø 20 mm crimp',
+              spec: 'Acabado metálico',
             },
             {
               id: 'glass',
               title: 'Protección Fotosensible',
-              detail: 'Cuerpo en vidrio ámbar oscuro diseñado para preservar estabilidad.',
-              spec: 'Filtro UV 290–450 nm',
+              detail: 'Cuerpo en vidrio ámbar oscuro concebido como propuesta visual para protección lumínica.',
+              spec: 'Vidrio ámbar',
             },
             {
               id: 'label',
-              title: 'Etiqueta BOPP Perlada',
-              detail: 'Resistente a refrigeración y condensación sin pérdida de nitidez.',
-              spec: '2 °C a 8 °C',
+              title: 'Etiqueta Perlada de Alta Nitidez',
+              detail: 'Propuesta gráfica envolvente diseñada para conservar nitidez y legibilidad.',
+              spec: 'Estudio gráfico',
             },
           ],
         },
@@ -643,8 +673,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
             'Estuche vertical en cartulina marfil de alto gramaje con precinto de laurel dorado y relieve seco lateral.',
           imageSrc: '/assets/aistudio/caixa_cfcf1a27.webp',
           imageAlt: 'Detalle del estuche blanco y dorado TZ15® con sello de laurel.',
-          dimensions: '42,0 mm × 42,0 mm × 78,0 mm',
-          material: 'Cartulina farmacéutica 350 g/m² certificada FSC',
+          dimensions: 'Proporción conceptual de estuche vertical',
+          material: 'Cartulina de alto gramaje (especificación conceptual)',
           finish: 'Laminado soft-touch + hot-stamping oro + alto relieve',
           points: [
             {
@@ -670,7 +700,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       },
     },
     technicalSection: {
-      indexLabel: '03. Presentación Técnica',
+      indexLabel: 'Estudio Conceptual TZ15® · Presentación Técnica',
       title: 'Especificaciones estructurales y evaluación del cliente',
       lead: 'Resumen técnico consolidado para la revisión estratégica, aprobación visual o solicitud de ajustes previos a producción.',
       tableHeading: 'Ficha de Especificación Visual',
@@ -753,42 +783,52 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
   },
 
   de: {
-    metaTitle: 'TZ15® — Private Präsentation | Visuelle Konzeptstudie',
+    metaTitle: 'TZ15® — Wissenschaft, Wissen und Fürsorge | Wissenschaftliches Editorial',
     nav: {
-      identity: 'Identität',
+      home: 'Start',
+      tirzepatide: 'Tirzepatid',
+      mechanism: 'Wirkmechanismus',
+      clinicalStudies: 'Klinische Studien',
+      indications: 'Indikationen',
+      safety: 'Sicherheit',
+      faq: 'FAQ',
       packaging: 'Verpackung',
+      identity: 'Identität',
       information: 'Informationen',
       menuOpenLabel: 'Navigationsmenü öffnen',
       menuCloseLabel: 'Navigationsmenü schließen',
       languageLabel: 'Sprache auswählen',
     },
     hero: {
-      kicker: 'PRIVATE PRÄSENTATION • VISUELLE STUDIE',
-      headlinePrefix: 'Premium-',
-      headlineEmphasis: 'Präsentation',
-      headlineLineTwo: 'zur privaten Bewertung',
-      subtitleLineOne: 'Visuelle Konzeptstudie des Produkts TZ15,',
-      subtitleLineTwo: 'entwickelt für die private Kundenpräsentation.',
-      footnote: 'Konzeptstudie für die private Präsentation',
+      kicker: 'Wissenschaftliches Dossier · Private Designstudie TZ15®',
+      motto: 'Wissenschaft, Wissen und Fürsorge.',
+      headlinePrefix: 'Wissenschaft, ',
+      headlineEmphasis: 'Wissen',
+      headlineLineTwo: 'und Fürsorge.',
+      subtitleLineOne: 'Sachliche Information zum Wirkstoff Tirzepatid,',
+      subtitleLineTwo: 'verbunden mit der privaten Designstudie der Marke TZ15®.',
+      footnote: 'Unabhängige Fachinformation · Private Designkonzept-Studie TZ15®',
+      primaryCta: 'Tirzepatid entdecken',
+      secondaryCta: 'Designstudie TZ15®',
       imageAlt:
         'TZ15® Tirzepatida 15 mg/0,7 ml Braunglas-Fläschchen mit goldener Kappe neben weiß-goldener Faltschachtel auf dunklem Marmor.',
     },
     pillars: {
       identity: {
-        title: 'Premium-Identität',
-        description: 'Anspruchsvolle visuelle Sprache auf höchstem pharmazeutischem Niveau.',
+        title: 'Wissenschaftliche Evidenz',
+        description: 'Ausgewogene Information zu Tirzepatid nach Anvisa, EMA und Peer-Review-Studien.',
       },
       packaging: {
-        title: 'Verpackungssystem',
-        description: 'Integrierte Lösung aus Fläschchen und Faltschachtel in eleganter Form.',
+        title: 'Verpackungssystem TZ15®',
+        description: 'Integrierte Konzeptstudie aus Braunglas-Fläschchen und Faltschachtel.',
       },
       technical: {
-        title: 'Technische Darstellung',
-        description: 'Visuelle und strukturelle Daten zur strategischen Kundenbewertung.',
+        title: 'Ärztliche Begleitung',
+        description: 'Klinische Sicherheit, Indikationskriterien und individuelle ärztliche Entscheidung.',
       },
     },
     identitySection: {
-      indexLabel: '01. Visuelle Identität',
+      indexLabel: 'Konzeptstudie TZ15® · Visuelle Identität',
       title: 'Art-Direktion und Markenarchitektur',
       lead: 'Jedes farbige, typografische und haptische Detail verbindet pharmazeutische Präzision mit einer außergewöhnlich hochwertigen visuellen Präsenz.',
       paletteHeading: 'Farbsystem',
@@ -859,7 +899,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       ],
     },
     packagingSection: {
-      indexLabel: '02. Verpackungssystem',
+      indexLabel: 'Konzeptstudie TZ15® · Verpackungssystem',
       title: 'Abstimmung von Primärfläschchen und Faltschachtel',
       lead: 'Prüfen Sie die einzelnen Komponenten des TZ15®-Systems im Detail — von Proportionen bis hin zur Veredelung.',
       specLabels: {
@@ -877,14 +917,14 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
           imageSrc: '/assets/aistudio/conjunto_d4fffc09.webp',
           imageAlt: 'TZ15® Gesamtensemble aus Braunglas-Fläschchen und weiß-goldener Faltschachtel.',
           dimensions: 'Schachtel 42 × 42 × 78 mm · Fläschchen Ø 22 × 54 mm',
-          material: 'Triplex-Karton 350 g/m² + Typ-I-Braunglas',
-          finish: '24k-Gold-Heißfolie, Blindprägung und Soft-Touch-Lack',
+          material: 'Schwerer Karton + Braunglas-Fläschchen (Konzeptspezifikation)',
+          finish: 'Gold-Heißfolie, Blindprägung und Soft-Touch-Lack',
           points: [
             {
               id: 'alignment',
               title: 'Dosierungsausrichtung',
               detail: 'Das goldene Feld 15 mg/0,7 ml liegt auf beiden Trägern auf derselben Sichtachse.',
-              spec: 'Kontrast ≥ 7.2:1',
+              spec: 'Hohe Lesbarkeit',
             },
             {
               id: 'wave',
@@ -896,7 +936,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
               id: 'proportion',
               title: 'Ergonomische Proportion',
               detail: 'Passgenauer Inneneinsatz schützt das Fläschchen und unterstreicht das Öffnungserlebnis.',
-              spec: 'Toleranz ± 0,3 mm',
+              spec: 'Strukturstudie',
             },
           ],
         },
@@ -908,27 +948,27 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
             'Lichtschützendes Braunglas mit goldener Flip-Off-Kappe, Aluminium-Bördelring und hochauflösendem Etikett.',
           imageSrc: '/assets/aistudio/frasco-ambar_9dba6f2c.webp',
           imageAlt: 'Detailansicht des TZ15® Tirzepatida 15 mg/0,7 ml Braunglas-Fläschchens.',
-          dimensions: 'Ø 22,0 mm × 54,5 mm (Nennvolumen 2 ml)',
-          material: 'Neutrales Typ-I-Borosilikat-Braunglas (USP)',
+          dimensions: 'Konzeptproportion Fläschchen',
+          material: 'Lichtschützendes Braunglas (Konzeptspezifikation)',
           finish: 'Matte goldene Metallkappe + silberner Aluminiumring',
           points: [
             {
               id: 'cap',
               title: 'Goldene Flip-Off-Kappe',
               detail: 'Satinierte Metalloberfläche abgestimmt auf den Goldton der Typografie.',
-              spec: 'Ø 20 mm Crimp',
+              spec: 'Metall-Finish',
             },
             {
               id: 'glass',
-              title: 'UV-Lichtschutz',
-              detail: 'Dunkler Braunglaskörper zum zuverlässigen Schutz vor Lichteinwirkung.',
-              spec: 'UV-Filter 290–450 nm',
+              title: 'Lichtschutz-Konzept',
+              detail: 'Dunkler Braunglaskörper als visuelle Designstudie für lichtempfindliche Formulierungen.',
+              spec: 'Braunglas',
             },
             {
               id: 'label',
-              title: 'Perlglanz-BOPP-Etikett',
-              detail: 'Beständig gegen Kühlung und Kondensation bei konstant scharfem Druckbild.',
-              spec: '2 °C bis 8 °C',
+              title: 'Hochauflösendes Etikett',
+              detail: 'Umlaufendes Etikettenkonzept für klare Lesbarkeit von Name und Dosierung.',
+              spec: 'Grafikstudie',
             },
           ],
         },
@@ -940,8 +980,8 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
             'Aufrechte Faltschachtel aus schwerem Elfenbeinkarton mit goldenem Lorbeersiegel und seitlicher Blindprägung.',
           imageSrc: '/assets/aistudio/caixa_cfcf1a27.webp',
           imageAlt: 'Detailansicht der weiß-goldenen TZ15® Faltschachtel mit Lorbeersiegel.',
-          dimensions: '42,0 mm × 42,0 mm × 78,0 mm',
-          material: 'Pharmakarton 350 g/m², FSC-zertifiziert',
+          dimensions: 'Konzeptproportion Faltschachtel',
+          material: 'Schwerer Elfenbeinkarton (Konzeptspezifikation)',
           finish: 'Soft-Touch-Laminierung + Gold-Heißfolie + Reliefprägung',
           points: [
             {
@@ -967,7 +1007,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteContent> = {
       },
     },
     technicalSection: {
-      indexLabel: '03. Technische Darstellung',
+      indexLabel: 'Konzeptstudie TZ15® · Technische Darstellung',
       title: 'Strukturelle Spezifikationen & Kundenbewertung',
       lead: 'Kompakte Übersicht aller visuellen und strukturellen Parameter zur strategischen Freigabe oder Feinabstimmung.',
       tableHeading: 'Visuelles Spezifikationsblatt',

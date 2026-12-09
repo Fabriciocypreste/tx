@@ -4,16 +4,25 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import { ClinicalStudiesSection } from './components/ClinicalStudiesSection';
+import { FaqReferencesSection } from './components/FaqReferencesSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { IdentitySection } from './components/IdentitySection';
+import { IndicationsSection } from './components/IndicationsSection';
+import { MechanismInfographicSection } from './components/MechanismInfographicSection';
 import { PackagingSection } from './components/PackagingSection';
+import { SafetyMedicalSection } from './components/SafetyMedicalSection';
 import { TechnicalSection } from './components/TechnicalSection';
+import { TirzepatideOverviewSection } from './components/TirzepatideOverviewSection';
 import type { LanguageCode } from './data/translations';
 import {
   DEFAULT_LANGUAGE,
+  computeScrollProgress,
+  getClinicalStudiesContent,
   getLanguageOption,
+  getMedicalContent,
   getSiteContent,
   isValidLanguageCode,
 } from './utils/presentationLogic';
@@ -35,8 +44,11 @@ function readInitialLanguage(): LanguageCode {
 export default function App() {
   const [language, setLanguage] = useState<LanguageCode>(readInitialLanguage);
   const [activeSection, setActiveSection] = useState<string>('inicio');
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   const content = getSiteContent(language);
+  const medical = getMedicalContent(language);
+  const clinical = getClinicalStudiesContent(language);
 
   useEffect(() => {
     const option = getLanguageOption(language);
@@ -50,7 +62,41 @@ export default function App() {
   }, [language, content.metaTitle]);
 
   useEffect(() => {
-    const sectionIds = ['inicio', 'identidade', 'embalagens', 'informacoes'];
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        const pct = computeScrollProgress(
+          window.scrollY,
+          document.documentElement.scrollHeight,
+          window.innerHeight
+        );
+        setScrollProgress(pct);
+        rafId = 0;
+      });
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = [
+      'inicio',
+      'tirzepatida',
+      'mecanismo',
+      'estudos',
+      'indicacoes',
+      'seguranca',
+      'faq',
+      'embalagens',
+      'identidade',
+      'informacoes',
+    ];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -68,7 +114,7 @@ export default function App() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-22% 0px -58% 0px', threshold: [0.08, 0.25, 0.5] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -89,13 +135,26 @@ export default function App() {
         language={language}
         content={content}
         activeSection={activeSection}
+        scrollProgress={scrollProgress}
         onSelectLanguage={setLanguage}
         onNavigate={handleNavigate}
       />
       <main className="flex-1">
         <HeroSection content={content} onNavigate={handleNavigate} />
-        <IdentitySection content={content} />
+        <TirzepatideOverviewSection
+          medical={medical}
+          captions={clinical.captions}
+        />
+        <MechanismInfographicSection
+          medical={medical}
+          captions={clinical.captions}
+        />
+        <ClinicalStudiesSection clinical={clinical} medical={medical} />
+        <IndicationsSection medical={medical} captions={clinical.captions} />
+        <SafetyMedicalSection medical={medical} captions={clinical.captions} />
+        <FaqReferencesSection medical={medical} />
         <PackagingSection content={content} />
+        <IdentitySection content={content} />
         <TechnicalSection content={content} />
       </main>
       <Footer content={content} onNavigate={handleNavigate} />
