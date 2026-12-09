@@ -1,22 +1,33 @@
 import {
   AlertTriangle,
+  BookOpen,
   CheckCircle2,
   ShieldAlert,
   Stethoscope,
 } from 'lucide-react';
 import type { EditorialMediaCaptions } from '../data/clinicalStudiesData';
+import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
 import { EDITORIAL_MEDIA } from './editorialMedia';
+import { MedicalCareJourney } from './MedicalCareJourney';
 import { Reveal } from './Reveal';
 
 interface SafetyMedicalSectionProps {
   medical: MedicalPresentationContent;
   captions: EditorialMediaCaptions;
+  careTimeline: EditorialEnhancementsContent['careTimeline'];
+  consultationGuide: EditorialEnhancementsContent['consultationGuide'];
+  glossaryButtonLabel: string;
+  onOpenGlossary: (termId?: string) => void;
 }
 
 export function SafetyMedicalSection({
   medical,
   captions,
+  careTimeline,
+  consultationGuide,
+  glossaryButtonLabel,
+  onOpenGlossary,
 }: SafetyMedicalSectionProps) {
   const { safety } = medical;
   const { medicalSupervision } = safety;
@@ -28,16 +39,27 @@ export function SafetyMedicalSection({
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-16 lg:space-y-20">
         {/* Section Heading */}
-        <div className="max-w-2xl">
-          <p className="font-mono-tabular text-[0.8rem] font-medium tracking-[0.04em] text-[#8C5E14]">
-            {safety.indexLabel}
-          </p>
-          <h2 className="mt-3 font-display font-medium text-[2.05rem] sm:text-[2.5rem] leading-[1.14] text-[#1C1611] text-balance">
-            {safety.title}
-          </h2>
-          <p className="mt-4 font-editorial text-[1.03rem] leading-[1.66] text-[#4E4337]">
-            {safety.lead}
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="font-mono-tabular text-[0.8rem] font-medium tracking-[0.04em] text-[#8C5E14]">
+              {safety.indexLabel}
+            </p>
+            <h2 className="mt-3 font-display font-medium text-[2.05rem] sm:text-[2.5rem] leading-[1.14] text-[#1C1611] text-balance">
+              {safety.title}
+            </h2>
+            <p className="mt-4 font-editorial text-[1.03rem] leading-[1.66] text-[#4E4337]">
+              {safety.lead}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onOpenGlossary('cmt-nem2')}
+            className="inline-flex min-h-[42px] items-center gap-2 self-start lg:self-end rounded-lg border border-[#DFC48C] bg-[#FBF7F0] px-4 py-2 font-editorial text-[0.9rem] font-medium text-[#1C1611] transition-colors hover:border-[#C5932C] hover:bg-[#F3E9D6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B68327] whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <BookOpen className="h-4 w-4 text-[#8C5E14]" strokeWidth={1.8} aria-hidden="true" />
+            <span>{glossaryButtonLabel} · CMT / NEM 2</span>
+          </button>
         </div>
 
         {/* Contraindications & Precautions + Possible Side Effects */}
@@ -136,7 +158,7 @@ export function SafetyMedicalSection({
           </Reveal>
         </div>
 
-        {/* 07. Acompanhamento médico — Documentary Consultation Editorial Monograph */}
+        {/* 06. Acompanhamento médico — Documentary Consultation Editorial Monograph */}
         <Reveal className="overflow-hidden rounded-xl border border-[#C5932C]/50 bg-[#140F0B] text-[#FAF5EB] shadow-[0_16px_42px_rgba(17,12,8,0.16)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Documentary Medical Consultation Photo */}
@@ -202,6 +224,14 @@ export function SafetyMedicalSection({
               </p>
             </div>
           </div>
+        </Reveal>
+
+        {/* Medical Care Timeline & Printable Consultation Checklist */}
+        <Reveal className="consultation-journey-wrapper">
+          <MedicalCareJourney
+            careTimeline={careTimeline}
+            consultationGuide={consultationGuide}
+          />
         </Reveal>
       </div>
     </section>

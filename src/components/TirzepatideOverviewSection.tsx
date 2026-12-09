@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Info } from 'lucide-react';
+import { BookOpen, Info } from 'lucide-react';
 import type { EditorialMediaCaptions } from '../data/clinicalStudiesData';
+import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
 import { EDITORIAL_MEDIA } from './editorialMedia';
 import { Reveal } from './Reveal';
@@ -8,6 +9,8 @@ import { Reveal } from './Reveal';
 interface TirzepatideOverviewSectionProps {
   medical: MedicalPresentationContent;
   captions: EditorialMediaCaptions;
+  glossary: EditorialEnhancementsContent['glossary'];
+  onOpenGlossary: (termId?: string) => void;
 }
 
 type ReceptorTabId = 'dual' | 'gip' | 'glp1';
@@ -15,6 +18,8 @@ type ReceptorTabId = 'dual' | 'gip' | 'glp1';
 export function TirzepatideOverviewSection({
   medical,
   captions,
+  glossary,
+  onOpenGlossary,
 }: TirzepatideOverviewSectionProps) {
   const { overview } = medical;
   const [receptorTab, setReceptorTab] = useState<ReceptorTabId>('dual');
@@ -103,6 +108,31 @@ export function TirzepatideOverviewSection({
                 <p className="mt-1.5 font-editorial text-[0.95rem] leading-[1.6] text-[#4E4337] max-w-[58ch]">
                   {activeReceptorSummary.text}
                 </p>
+              </div>
+
+              {/* Clean Editorial Scientific Glossary Index */}
+              <div className="mt-6 pt-4 border-t border-[#E6D5B3]/80 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[0.75rem] font-medium text-[#8C5E14]">
+                  <BookOpen className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                  <span>{glossary.quickAccessLabel}</span>
+                </span>
+                {glossary.terms.slice(0, 5).map((termItem) => (
+                  <button
+                    key={termItem.id}
+                    type="button"
+                    onClick={() => onOpenGlossary(termItem.id)}
+                    className="font-editorial text-[0.88rem] text-[#1C1611] underline decoration-[#C5932C]/80 decoration-dotted underline-offset-4 transition-colors hover:text-[#8C5E14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B68327] rounded-xs whitespace-nowrap cursor-pointer"
+                  >
+                    {termItem.term}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => onOpenGlossary()}
+                  className="ml-auto font-mono-tabular text-[0.76rem] font-medium text-[#8C5E14] underline underline-offset-4 hover:text-[#5F3D08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B68327] rounded-xs whitespace-nowrap cursor-pointer"
+                >
+                  {glossary.buttonLabel} →
+                </button>
               </div>
             </div>
           </Reveal>

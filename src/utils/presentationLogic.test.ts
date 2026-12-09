@@ -2,9 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_LANGUAGE,
+  calculateBmi,
+  clampZoomLevel,
+  classifyBmi,
   computeChartBarPercent,
   computeScrollProgress,
+  filterGlossaryTerms,
+  formatConsultationChecklistText,
   getClinicalStudiesContent,
+  getEditorialEnhancements,
   getLanguageOption,
   getMedicalContent,
   getPackagingViewsOrder,
@@ -29,11 +35,12 @@ test('language resolution validates supported locales and falls back to Portugue
   assert.equal(getLanguageOption('de').label, 'Deutsch');
 });
 
-test('all three languages supply complete 7-item nav, brand, clinical studies, medical, safety, mechanism, and FAQ content', () => {
+test('all three languages supply complete 7-item nav, brand, clinical studies, medical, safety, mechanism, FAQ, and editorial enhancement content', () => {
   for (const code of ['pt', 'es', 'de'] as const) {
     const content = getSiteContent(code);
     const medical = getMedicalContent(code);
     const clinical = getClinicalStudiesContent(code);
+    const enhancements = getEditorialEnhancements(code);
 
     assert.ok(content.hero.motto.length > 0);
     assert.ok(content.nav.home.length > 0);
@@ -65,7 +72,64 @@ test('all three languages supply complete 7-item nav, brand, clinical studies, m
     assert.equal(clinical.studies.surmount1.dataPoints.length, 4);
     assert.equal(clinical.studies.surpass2.dataPoints.length, 4);
     assert.ok(clinical.captions.editorialMotto.length > 0);
+
+    assert.equal(enhancements.glossary.terms.length, 8);
+    assert.equal(enhancements.careTimeline.steps.length, 4);
+    assert.equal(enhancements.consultationGuide.items.length, 6);
+    for (const refItem of medical.references.items) {
+      const links = enhancements.officialReferenceLinks[refItem.id];
+      assert.ok(links && links.length >= 1);
+      for (const link of links) {
+        assert.ok(link.url.startsWith('https://'));
+      }
+    }
+    assert.equal(enhancements.officialReferenceLinks['peer-reviewed'].length, 2);
   }
+});
+
+test('BMI educational calculator classifies regulatory thresholds accurately and rejects out-of-range inputs', () => {
+  assert.equal(classifyBmi(17.9), 'underweight');
+  assert.equal(classifyBmi(22.4), 'normal');
+  assert.equal(classifyBmi(26.2), 'overweight_low');
+  assert.equal(classifyBmi(28.5), 'overweight_clinical');
+  assert.equal(classifyBmi(31.1), 'obesity');
+
+  const obeseResult = calculateBmi(92, 172);
+  assert.deepEqual(obeseResult, { bmi: 31.1, category: 'obesity' });
+
+  const clinicalOverweight = calculateBmi(82, 170);
+  assert.deepEqual(clinicalOverweight, { bmi: 28.4, category: 'overweight_clinical' });
+
+  assert.equal(calculateBmi(0, 172), null);
+  assert.equal(calculateBmi(90, 90), null);
+  assert.equal(calculateBmi(Number.NaN, 175), null);
+});
+
+test('glossary search, consultation checklist formatter, and zoom clamping behave deterministically', () => {
+  const ptEnhancements = getEditorialEnhancements('pt');
+
+  assert.equal(filterGlossaryTerms(ptEnhancements.glossary.terms, '').length, 8);
+  const hba1cMatches = filterGlossaryTerms(ptEnhancements.glossary.terms, 'HbA1c');
+  assert.equal(hba1cMatches.length, 1);
+  assert.equal(hba1cMatches[0].id, 'hba1c');
+  assert.equal(filterGlossaryTerms(ptEnhancements.glossary.terms, 'xyz-unknown').length, 0);
+
+  const formatted = formatConsultationChecklistText(
+    'Roteiro',
+    [
+      { topic: 'Item A', detail: 'Detalhe A', checked: true },
+      { topic: 'Item B', detail: 'Detalhe B', checked: false },
+    ],
+    'Nota final'
+  );
+  assert.ok(formatted.includes('1. [ ] Item A'));
+  assert.ok(!formatted.includes('Item B'));
+  assert.ok(formatted.includes('Nota final'));
+
+  assert.equal(clampZoomLevel(0.5), 1);
+  assert.equal(clampZoomLevel(1.5), 1.5);
+  assert.equal(clampZoomLevel(4), 2.25);
+  assert.equal(clampZoomLevel(Number.NaN), 1);
 });
 
 test('clinical chart scaling and scroll progress calculations stay accurately bounded', () => {

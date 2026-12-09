@@ -7,6 +7,12 @@ import {
   type MedicalPresentationContent,
 } from '../data/medicalTranslations';
 import {
+  EDITORIAL_ENHANCEMENTS,
+  type BmiCategory,
+  type EditorialEnhancementsContent,
+  type GlossaryTerm,
+} from '../data/editorialEnhancements';
+import {
   LANGUAGE_OPTIONS,
   TRANSLATIONS,
   type LanguageCode,
@@ -64,6 +70,80 @@ export function getClinicalStudiesContent(
     CLINICAL_STUDIES_TRANSLATIONS[code] ??
     CLINICAL_STUDIES_TRANSLATIONS[DEFAULT_LANGUAGE]
   );
+}
+
+export function getEditorialEnhancements(
+  code: LanguageCode
+): EditorialEnhancementsContent {
+  return EDITORIAL_ENHANCEMENTS[code] ?? EDITORIAL_ENHANCEMENTS[DEFAULT_LANGUAGE];
+}
+
+export function classifyBmi(bmi: number): BmiCategory {
+  if (bmi < 18.5) return 'underweight';
+  if (bmi < 25) return 'normal';
+  if (bmi < 27) return 'overweight_low';
+  if (bmi < 30) return 'overweight_clinical';
+  return 'obesity';
+}
+
+export function calculateBmi(
+  weightKg: number,
+  heightCm: number
+): { bmi: number; category: BmiCategory } | null {
+  if (
+    !Number.isFinite(weightKg) ||
+    !Number.isFinite(heightCm) ||
+    weightKg < 30 ||
+    weightKg > 300 ||
+    heightCm < 120 ||
+    heightCm > 230
+  ) {
+    return null;
+  }
+  const heightMeters = heightCm / 100;
+  const raw = weightKg / (heightMeters * heightMeters);
+  const bmi = Math.round(raw * 10) / 10;
+  return {
+    bmi,
+    category: classifyBmi(bmi),
+  };
+}
+
+export function filterGlossaryTerms(
+  terms: GlossaryTerm[],
+  query: string
+): GlossaryTerm[] {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return terms;
+  return terms.filter((item) => {
+    const haystack =
+      `${item.term} ${item.fullName} ${item.category} ${item.definition}`.toLowerCase();
+    return haystack.includes(normalized);
+  });
+}
+
+export function formatConsultationChecklistText(
+  title: string,
+  items: { topic: string; detail: string; checked: boolean }[],
+  footerNote: string
+): string {
+  const selected = items.filter((item) => item.checked);
+  const targetItems = selected.length > 0 ? selected : items;
+  const lines = [
+    title,
+    '',
+    ...targetItems.map(
+      (item, index) => `${index + 1}. [ ] ${item.topic}\n    ${item.detail}`
+    ),
+    '',
+    footerNote,
+  ];
+  return lines.join('\n');
+}
+
+export function clampZoomLevel(zoom: number): number {
+  if (!Number.isFinite(zoom)) return 1;
+  return Math.max(1, Math.min(2.25, Math.round(zoom * 100) / 100));
 }
 
 export function computeChartBarPercent(value: number, maxMagnitude: number): number {

@@ -1,16 +1,20 @@
 import type { EditorialMediaCaptions } from '../data/clinicalStudiesData';
+import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
+import { BmiEducationalTool } from './BmiEducationalTool';
 import { EDITORIAL_MEDIA } from './editorialMedia';
 import { Reveal } from './Reveal';
 
 interface IndicationsSectionProps {
   medical: MedicalPresentationContent;
   captions: EditorialMediaCaptions;
+  bmiCalculator: EditorialEnhancementsContent['bmiCalculator'];
 }
 
 export function IndicationsSection({
   medical,
   captions,
+  bmiCalculator,
 }: IndicationsSectionProps) {
   const { indications } = medical;
 
@@ -88,6 +92,11 @@ export function IndicationsSection({
             </p>
           </Reveal>
         </div>
+
+        {/* Educational BMI Reference Simulator */}
+        <Reveal delayMs={90}>
+          <BmiEducationalTool bmiCalculator={bmiCalculator} />
+        </Reveal>
       </div>
     </section>
   );

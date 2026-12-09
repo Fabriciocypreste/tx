@@ -1,13 +1,28 @@
 import { useState } from 'react';
-import { BookOpenCheck, ChevronDown, Scale } from 'lucide-react';
+import {
+  BookOpen,
+  BookOpenCheck,
+  ChevronDown,
+  ExternalLink,
+  Scale,
+} from 'lucide-react';
+import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
 import { toggleFaqItem } from '../utils/presentationLogic';
 
 interface FaqReferencesSectionProps {
   medical: MedicalPresentationContent;
+  officialReferenceLinks: EditorialEnhancementsContent['officialReferenceLinks'];
+  glossaryButtonLabel: string;
+  onOpenGlossary: (termId?: string) => void;
 }
 
-export function FaqReferencesSection({ medical }: FaqReferencesSectionProps) {
+export function FaqReferencesSection({
+  medical,
+  officialReferenceLinks,
+  glossaryButtonLabel,
+  onOpenGlossary,
+}: FaqReferencesSectionProps) {
   const { faq, references } = medical;
   const [openFaqId, setOpenFaqId] = useState<string | null>(
     faq.items[0]?.id ?? null
@@ -31,6 +46,15 @@ export function FaqReferencesSection({ medical }: FaqReferencesSectionProps) {
             <p className="mt-4 font-editorial text-[1rem] leading-[1.66] text-[#D7CEBE]">
               {faq.lead}
             </p>
+
+            <button
+              type="button"
+              onClick={() => onOpenGlossary()}
+              className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#C5932C]/45 bg-[#16100B] px-4 py-2 font-editorial text-[0.9rem] font-medium text-[#EBC877] transition-colors hover:border-[#EBC877] hover:bg-[#1E1610] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB864] whitespace-nowrap cursor-pointer"
+            >
+              <BookOpen className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+              <span>{glossaryButtonLabel}</span>
+            </button>
           </div>
 
           <div className="lg:col-span-8 divide-y divide-[#C5932C]/25 rounded-xl border border-[#C5932C]/35 bg-[#15100B] px-6 sm:px-8">
@@ -100,22 +124,48 @@ export function FaqReferencesSection({ medical }: FaqReferencesSectionProps) {
           </div>
 
           <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {references.items.map((refItem) => (
-              <div
-                key={refItem.id}
-                className="rounded-xl border border-[#C5932C]/30 bg-[#16100B] p-5 sm:p-6"
-              >
-                <p className="font-display font-semibold text-[1.14rem] text-[#EBC877]">
-                  {refItem.organization}
-                </p>
-                <p className="mt-0.5 font-editorial text-[0.86rem] font-medium text-[#FAF5EB]">
-                  {refItem.fullName}
-                </p>
-                <p className="mt-2.5 font-editorial text-[0.9rem] leading-[1.58] text-[#CFC4B2]">
-                  {refItem.scope}
-                </p>
-              </div>
-            ))}
+            {references.items.map((refItem) => {
+              const links = officialReferenceLinks[refItem.id] ?? [];
+              return (
+                <div
+                  key={refItem.id}
+                  className="flex flex-col justify-between rounded-xl border border-[#C5932C]/30 bg-[#16100B] p-5 sm:p-6"
+                >
+                  <div>
+                    <p className="font-display font-semibold text-[1.14rem] text-[#EBC877]">
+                      {refItem.organization}
+                    </p>
+                    <p className="mt-0.5 font-editorial text-[0.86rem] font-medium text-[#FAF5EB]">
+                      {refItem.fullName}
+                    </p>
+                    <p className="mt-2.5 font-editorial text-[0.9rem] leading-[1.58] text-[#CFC4B2]">
+                      {refItem.scope}
+                    </p>
+                  </div>
+
+                  {links.length > 0 && (
+                    <div className="mt-4 pt-3.5 border-t border-[#C5932C]/25 flex flex-col gap-2">
+                      {links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-between gap-2 font-mono-tabular text-[0.76rem] font-medium text-[#EBC877] transition-colors hover:text-[#FAF5EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB864] rounded-xs"
+                        >
+                          <span className="truncate">{link.label}</span>
+                          <ExternalLink
+                            className="h-3.5 w-3.5 shrink-0"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           {/* Transparent Separation Note: Tirzepatide vs. TZ15 Brand */}

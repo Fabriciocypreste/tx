@@ -104,3 +104,27 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1c1611 !important;
+  }
+  header,
+  footer,
+  main > section:not(#seguranca),
+  #seguranca > div > *:not(.consultation-journey-wrapper),
+  .consultation-journey-wrapper > div > *:not(.printable-consultation-guide) {
+    display: none !important;
+  }
+  #seguranca {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .printable-consultation-guide {
+    border: 1px solid #c5932c !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    padding: 24px !important;
+  }
+}

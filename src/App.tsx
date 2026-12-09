@@ -7,20 +7,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { ClinicalStudiesSection } from './components/ClinicalStudiesSection';
 import { FaqReferencesSection } from './components/FaqReferencesSection';
 import { Footer } from './components/Footer';
+import { GlossaryDrawer } from './components/GlossaryDrawer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { IdentitySection } from './components/IdentitySection';
 import { IndicationsSection } from './components/IndicationsSection';
 import { MechanismInfographicSection } from './components/MechanismInfographicSection';
 import { PackagingSection } from './components/PackagingSection';
 import { SafetyMedicalSection } from './components/SafetyMedicalSection';
-import { TechnicalSection } from './components/TechnicalSection';
 import { TirzepatideOverviewSection } from './components/TirzepatideOverviewSection';
 import type { LanguageCode } from './data/translations';
 import {
   DEFAULT_LANGUAGE,
   computeScrollProgress,
   getClinicalStudiesContent,
+  getEditorialEnhancements,
   getLanguageOption,
   getMedicalContent,
   getSiteContent,
@@ -45,10 +45,13 @@ export default function App() {
   const [language, setLanguage] = useState<LanguageCode>(readInitialLanguage);
   const [activeSection, setActiveSection] = useState<string>('inicio');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [glossaryOpen, setGlossaryOpen] = useState<boolean>(false);
+  const [glossaryTermId, setGlossaryTermId] = useState<string | null>(null);
 
   const content = getSiteContent(language);
   const medical = getMedicalContent(language);
   const clinical = getClinicalStudiesContent(language);
+  const enhancements = getEditorialEnhancements(language);
 
   useEffect(() => {
     const option = getLanguageOption(language);
@@ -94,8 +97,6 @@ export default function App() {
       'seguranca',
       'faq',
       'embalagens',
-      'identidade',
-      'informacoes',
     ];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -129,8 +130,17 @@ export default function App() {
     }
   }, []);
 
+  const handleOpenGlossary = useCallback((termId?: string) => {
+    setGlossaryTermId(termId ?? null);
+    setGlossaryOpen(true);
+  }, []);
+
+  const handleCloseGlossary = useCallback(() => {
+    setGlossaryOpen(false);
+  }, []);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F1E7] text-[#1C1611]">
+    <div className="min-h-screen flex flex-col bg-[#F7F1E7] text-[#1C1611] overflow-x-clip">
       <Header
         language={language}
         content={content}
@@ -144,20 +154,45 @@ export default function App() {
         <TirzepatideOverviewSection
           medical={medical}
           captions={clinical.captions}
+          glossary={enhancements.glossary}
+          onOpenGlossary={handleOpenGlossary}
         />
         <MechanismInfographicSection
           medical={medical}
           captions={clinical.captions}
         />
         <ClinicalStudiesSection clinical={clinical} medical={medical} />
-        <IndicationsSection medical={medical} captions={clinical.captions} />
-        <SafetyMedicalSection medical={medical} captions={clinical.captions} />
-        <FaqReferencesSection medical={medical} />
-        <PackagingSection content={content} />
-        <IdentitySection content={content} />
-        <TechnicalSection content={content} />
+        <IndicationsSection
+          medical={medical}
+          captions={clinical.captions}
+          bmiCalculator={enhancements.bmiCalculator}
+        />
+        <SafetyMedicalSection
+          medical={medical}
+          captions={clinical.captions}
+          careTimeline={enhancements.careTimeline}
+          consultationGuide={enhancements.consultationGuide}
+          glossaryButtonLabel={enhancements.glossary.buttonLabel}
+          onOpenGlossary={handleOpenGlossary}
+        />
+        <FaqReferencesSection
+          medical={medical}
+          officialReferenceLinks={enhancements.officialReferenceLinks}
+          glossaryButtonLabel={enhancements.glossary.buttonLabel}
+          onOpenGlossary={handleOpenGlossary}
+        />
+        <PackagingSection
+          content={content}
+          packagingZoom={enhancements.packagingZoom}
+        />
       </main>
       <Footer content={content} onNavigate={handleNavigate} />
+      <GlossaryDrawer
+        isOpen={glossaryOpen}
+        initialTermId={glossaryTermId}
+        glossary={enhancements.glossary}
+        onClose={handleCloseGlossary}
+      />
     </div>
   );
 }
