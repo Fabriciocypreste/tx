@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-editorial: 'Source Serif 4', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --surface-ivory: #F7F1E7;
+    --surface-pearl: #FBF7F0;
+    --surface-obsidian: #0D0906;
+    --gold-deep: #8C5E14;
+    --gold-metallic: #C5932C;
+    --gold-champagne: #E8C778;
+    --gold-hairline: #DEC185;
+    --ink-primary: #1C1611;
+    --ink-muted: #4E4337;
+  }
+
+  html {
+    font-family: var(--font-editorial);
+    background-color: var(--surface-ivory);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-lining {
+    font-variant-numeric: lining-nums;
+  }
+}
+
+/* Refined metallic gold wordmark gradient matching the TZ15 brand mark */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #7A4F0B 0%, #B88324 38%, #D4A441 62%, #8A5A10 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-hero {
+  background: linear-gradient(125deg, #F5DC9B 0%, #DFB353 50%, #C48F29 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule-gradient {
+  background: linear-gradient(90deg, #D9B05B 0%, rgba(217, 176, 91, 0.45) 55%, rgba(217, 176, 91, 0) 100%);
+}
+
+.gold-border-line {
+  background: linear-gradient(90deg, rgba(197, 147, 44, 0.35) 0%, #D4A441 50%, rgba(197, 147, 44, 0.35) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

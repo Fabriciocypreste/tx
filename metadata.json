@@ -1,0 +1,6 @@
+{
+  "name": "TZ15® — Estudo Visual Conceitual",
+  "description": "Apresentação privada do estudo visual conceitual, identidade de marca e sistema de embalagens do produto TZ15® Tirzepatida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
