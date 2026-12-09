@@ -150,7 +150,11 @@ export default function App() {
         onNavigate={handleNavigate}
       />
       <main className="flex-1">
-        <HeroSection content={content} onNavigate={handleNavigate} />
+        <HeroSection
+          language={language}
+          content={content}
+          onNavigate={handleNavigate}
+        />
         <TirzepatideOverviewSection
           medical={medical}
           captions={clinical.captions}
