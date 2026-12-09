@@ -39,7 +39,7 @@ export function SafetyMedicalSection({
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-16 lg:space-y-20">
         {/* Section Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="font-mono-tabular text-[0.8rem] font-medium tracking-[0.04em] text-[#8C5E14]">
               {safety.indexLabel}
@@ -60,7 +60,7 @@ export function SafetyMedicalSection({
             <BookOpen className="h-4 w-4 text-[#8C5E14]" strokeWidth={1.8} aria-hidden="true" />
             <span>{glossaryButtonLabel} · CMT / NEM 2</span>
           </button>
-        </div>
+        </Reveal>
 
         {/* Contraindications & Precautions + Possible Side Effects */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -159,7 +159,7 @@ export function SafetyMedicalSection({
         </div>
 
         {/* 06. Acompanhamento médico — Documentary Consultation Editorial Monograph */}
-        <Reveal className="overflow-hidden rounded-xl border border-[#C5932C]/50 bg-[#140F0B] text-[#FAF5EB] shadow-[0_16px_42px_rgba(17,12,8,0.16)]">
+        <Reveal variant="scale" className="overflow-hidden rounded-xl border border-[#C5932C]/50 bg-[#140F0B] text-[#FAF5EB] shadow-[0_16px_42px_rgba(17,12,8,0.16)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Documentary Medical Consultation Photo */}
             <figure className="lg:col-span-5 flex flex-col border-b lg:border-b-0 lg:border-r border-[#C5932C]/25 bg-[#0E0A07]">

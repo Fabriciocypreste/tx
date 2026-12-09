@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Maximize2, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import type { PackagingViewId, SiteContent } from '../data/translations';
 import {
   clampZoomLevel,
   getPackagingViewsOrder,
 } from '../utils/presentationLogic';
+import { Reveal } from './Reveal';
 
 interface PackagingSectionProps {
   content: SiteContent;
@@ -61,7 +63,7 @@ export function PackagingSection({
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
         {/* Header + Interactive View Selector */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="font-mono-tabular text-[0.8rem] font-medium tracking-[0.04em] text-[#8C5E14]">
               {packagingSection.indexLabel}
@@ -101,13 +103,14 @@ export function PackagingSection({
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Balanced 2-column Packaging Inspector */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left 7 cols: Adaptive studio showcase with HD Zoom affordance */}
-          <div
-            className={`lg:col-span-7 relative flex items-center justify-center overflow-hidden rounded-xl border h-[420px] sm:h-[490px] lg:h-[540px] ${
+          <Reveal
+            variant="scale"
+            className={`lg:col-span-7 relative flex items-center justify-center overflow-hidden rounded-xl border h-[420px] sm:h-[490px] lg:h-[540px] transition-colors duration-300 ${
               activeView === 'pair'
                 ? 'border-[#C5932C]/50 bg-[#090705] shadow-[0_14px_38px_rgba(17,12,8,0.14)]'
                 : 'border-[#DFC48C] bg-white shadow-[0_8px_24px_rgba(140,94,20,0.06)]'
@@ -134,20 +137,29 @@ export function PackagingSection({
                 aria-label={`${packagingZoom.openButtonLabel}: ${currentView.title}`}
                 className="flex h-full w-full items-center justify-center cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C5932C]"
               >
-                <img
-                  key={currentView.imageSrc}
-                  src={currentView.imageSrc}
-                  alt={currentView.imageAlt}
-                  referrerPolicy="no-referrer"
-                  onError={() =>
-                    setImageError((prev) => ({ ...prev, [currentView.imageSrc]: true }))
-                  }
-                  className={
-                    activeView === 'pair'
-                      ? 'h-full w-full object-contain object-center pb-20 pt-4 transition-transform duration-300 hover:scale-[1.015]'
-                      : 'max-h-[290px] sm:max-h-[315px] w-auto object-contain object-center -mt-12 mix-blend-multiply transition-transform duration-300 hover:scale-[1.03]'
-                  }
-                />
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={currentView.imageSrc}
+                    src={currentView.imageSrc}
+                    alt={currentView.imageAlt}
+                    referrerPolicy="no-referrer"
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    onError={() =>
+                      setImageError((prev) => ({
+                        ...prev,
+                        [currentView.imageSrc]: true,
+                      }))
+                    }
+                    className={
+                      activeView === 'pair'
+                        ? 'h-full w-full object-contain object-center pb-20 pt-4 transition-transform duration-300 hover:scale-[1.015]'
+                        : 'max-h-[290px] sm:max-h-[315px] w-auto object-contain object-center -mt-12 mix-blend-multiply transition-transform duration-300 hover:scale-[1.03]'
+                    }
+                  />
+                </AnimatePresence>
               </button>
             ) : (
               <div className="flex h-full min-h-[340px] w-full flex-col items-center justify-center bg-gradient-to-br from-[#1C140D] to-[#0B0805] p-8 text-center">
@@ -186,10 +198,10 @@ export function PackagingSection({
                 {currentView.dimensions}
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right 5 cols: Interactive structural details + dimensional specs */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-[#DFC48C] bg-[#FBF7F0] p-6 sm:p-7 shadow-[0_4px_18px_rgba(140,94,20,0.05)]">
+          <Reveal delayMs={80} className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-[#DFC48C] bg-[#FBF7F0] p-6 sm:p-7 shadow-[0_4px_18px_rgba(140,94,20,0.05)]">
             <div>
               <h3 className="font-display font-semibold text-[1.45rem] leading-snug text-[#1C1611]">
                 {currentView.title}
@@ -250,23 +262,32 @@ export function PackagingSection({
                 </dd>
               </div>
             </dl>
-          </div>
+          </Reveal>
         </div>
       </div>
 
       {/* Full-Screen High-Definition Packaging Zoom Modal */}
-      {lightboxOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0805]/88 p-4 sm:p-6 backdrop-blur-xs print:hidden"
-          onClick={closeLightbox}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={packagingZoom.dialogAriaLabel}
-            onClick={(event) => event.stopPropagation()}
-            className="flex h-full max-h-[860px] w-full max-w-[1160px] flex-col overflow-hidden rounded-xl border border-[#C5932C]/55 bg-[#120D09] text-[#FAF5EB] shadow-[0_28px_72px_rgba(0,0,0,0.6)] animate-panel-in"
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0805]/88 p-4 sm:p-6 backdrop-blur-xs print:hidden"
+            onClick={closeLightbox}
           >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={packagingZoom.dialogAriaLabel}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(event) => event.stopPropagation()}
+              className="flex h-full max-h-[860px] w-full max-w-[1160px] flex-col overflow-hidden rounded-xl border border-[#C5932C]/55 bg-[#120D09] text-[#FAF5EB] shadow-[0_28px_72px_rgba(0,0,0,0.6)]"
+            >
             {/* Top Bar: View Switcher + Zoom Controls + Close */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C5932C]/30 px-5 py-3.5 sm:px-6">
               <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#C5932C]/35 bg-[#1A130D] p-1">
@@ -368,9 +389,10 @@ export function PackagingSection({
                 {packagingZoom.hintText}
               </p>
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

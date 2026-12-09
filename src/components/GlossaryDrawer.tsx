@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, Search, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import { filterGlossaryTerms } from '../utils/presentationLogic';
 
@@ -39,8 +40,6 @@ export function GlossaryDrawer({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const filteredTerms = filterGlossaryTerms(glossary.terms, query);
   const activeTerm =
     filteredTerms.find((item) => item.id === selectedId) ??
@@ -48,17 +47,27 @@ export function GlossaryDrawer({
     glossary.terms[0];
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#0B0805]/70 backdrop-blur-[2px] print:hidden"
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="glossary-drawer-title"
-        onClick={(event) => event.stopPropagation()}
-        className="flex h-full w-full max-w-[540px] flex-col border-l border-[#DFC48C] bg-[#FBF7F0] text-[#1C1611] shadow-[0_24px_64px_rgba(11,8,5,0.45)] animate-panel-in"
-      >
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex justify-end bg-[#0B0805]/70 backdrop-blur-[2px] print:hidden"
+          onClick={onClose}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="glossary-drawer-title"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(event) => event.stopPropagation()}
+            className="flex h-full w-full max-w-[540px] flex-col border-l border-[#DFC48C] bg-[#FBF7F0] text-[#1C1611] shadow-[0_24px_64px_rgba(11,8,5,0.45)]"
+          >
         {/* Drawer Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#DFC48C]/80 px-6 py-5 sm:px-7">
           <div>
@@ -178,7 +187,9 @@ export function GlossaryDrawer({
             </>
           )}
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ClinicalStudiesSection } from './components/ClinicalStudiesSection';
 import { FaqReferencesSection } from './components/FaqReferencesSection';
 import { Footer } from './components/Footer';
@@ -140,63 +141,74 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F1E7] text-[#1C1611] overflow-x-clip">
-      <Header
-        language={language}
-        content={content}
-        activeSection={activeSection}
-        scrollProgress={scrollProgress}
-        onSelectLanguage={setLanguage}
-        onNavigate={handleNavigate}
-      />
-      <main className="flex-1">
-        <HeroSection
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#F7F1E7] text-[#1C1611] overflow-x-clip">
+        <Header
           language={language}
           content={content}
+          activeSection={activeSection}
+          scrollProgress={scrollProgress}
+          onSelectLanguage={setLanguage}
           onNavigate={handleNavigate}
         />
-        <TirzepatideOverviewSection
-          medical={medical}
-          captions={clinical.captions}
-          glossary={enhancements.glossary}
-          onOpenGlossary={handleOpenGlossary}
-        />
-        <MechanismInfographicSection
-          medical={medical}
-          captions={clinical.captions}
-        />
-        <ClinicalStudiesSection clinical={clinical} medical={medical} />
-        <IndicationsSection
-          medical={medical}
-          captions={clinical.captions}
-          bmiCalculator={enhancements.bmiCalculator}
-        />
-        <SafetyMedicalSection
-          medical={medical}
-          captions={clinical.captions}
-          careTimeline={enhancements.careTimeline}
-          consultationGuide={enhancements.consultationGuide}
-          glossaryButtonLabel={enhancements.glossary.buttonLabel}
-          onOpenGlossary={handleOpenGlossary}
-        />
-        <FaqReferencesSection
-          medical={medical}
+        <main className="flex-1">
+          <HeroSection
+            language={language}
+            content={content}
+            onNavigate={handleNavigate}
+          />
+          <TirzepatideOverviewSection
+            medical={medical}
+            captions={clinical.captions}
+            glossary={enhancements.glossary}
+            onOpenGlossary={handleOpenGlossary}
+          />
+          <MechanismInfographicSection
+            medical={medical}
+            captions={clinical.captions}
+          />
+          <ClinicalStudiesSection clinical={clinical} medical={medical} />
+          <IndicationsSection
+            medical={medical}
+            captions={clinical.captions}
+            bmiCalculator={enhancements.bmiCalculator}
+          />
+          <SafetyMedicalSection
+            medical={medical}
+            captions={clinical.captions}
+            careTimeline={enhancements.careTimeline}
+            consultationGuide={enhancements.consultationGuide}
+            glossaryButtonLabel={enhancements.glossary.buttonLabel}
+            onOpenGlossary={handleOpenGlossary}
+          />
+          <FaqReferencesSection
+            medical={medical}
+            officialReferenceLinks={enhancements.officialReferenceLinks}
+            glossaryButtonLabel={enhancements.glossary.buttonLabel}
+            onOpenGlossary={handleOpenGlossary}
+          />
+          <PackagingSection
+            content={content}
+            packagingZoom={enhancements.packagingZoom}
+          />
+        </main>
+        <Footer
+          language={language}
+          content={content}
+          footerPremium={enhancements.footerPremium}
           officialReferenceLinks={enhancements.officialReferenceLinks}
           glossaryButtonLabel={enhancements.glossary.buttonLabel}
+          onSelectLanguage={setLanguage}
+          onNavigate={handleNavigate}
           onOpenGlossary={handleOpenGlossary}
         />
-        <PackagingSection
-          content={content}
-          packagingZoom={enhancements.packagingZoom}
+        <GlossaryDrawer
+          isOpen={glossaryOpen}
+          initialTermId={glossaryTermId}
+          glossary={enhancements.glossary}
+          onClose={handleCloseGlossary}
         />
-      </main>
-      <Footer content={content} onNavigate={handleNavigate} />
-      <GlossaryDrawer
-        isOpen={glossaryOpen}
-        initialTermId={glossaryTermId}
-        glossary={enhancements.glossary}
-        onClose={handleCloseGlossary}
-      />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

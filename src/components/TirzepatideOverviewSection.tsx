@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { BookOpen, Info } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { EditorialMediaCaptions } from '../data/clinicalStudiesData';
 import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
 import { EDITORIAL_MEDIA } from './editorialMedia';
-import { Reveal } from './Reveal';
+import { GoldRuleReveal, Reveal } from './Reveal';
 
 interface TirzepatideOverviewSectionProps {
   medical: MedicalPresentationContent;
@@ -48,8 +49,8 @@ export function TirzepatideOverviewSection({
                 {overview.title}
               </h2>
 
-              <div
-                aria-hidden="true"
+              <GoldRuleReveal
+                delayMs={120}
                 className="mt-6 h-px w-full bg-gradient-to-r from-[#C5932C]/70 via-[#DFC48C]/60 to-transparent"
               />
 
@@ -97,18 +98,24 @@ export function TirzepatideOverviewSection({
                 })}
               </div>
 
-              <div
-                key={receptorTab}
-                role="tabpanel"
-                className="mt-4 animate-panel-in"
-              >
-                <h3 className="font-display font-semibold text-[1.12rem] text-[#1C1611]">
-                  {activeReceptorSummary.title}
-                </h3>
-                <p className="mt-1.5 font-editorial text-[0.95rem] leading-[1.6] text-[#4E4337] max-w-[58ch]">
-                  {activeReceptorSummary.text}
-                </p>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={receptorTab}
+                  role="tabpanel"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-4"
+                >
+                  <h3 className="font-display font-semibold text-[1.12rem] text-[#1C1611]">
+                    {activeReceptorSummary.title}
+                  </h3>
+                  <p className="mt-1.5 font-editorial text-[0.95rem] leading-[1.6] text-[#4E4337] max-w-[58ch]">
+                    {activeReceptorSummary.text}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
 
               {/* Clean Editorial Scientific Glossary Index */}
               <div className="mt-6 pt-4 border-t border-[#E6D5B3]/80 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -138,7 +145,7 @@ export function TirzepatideOverviewSection({
           </Reveal>
 
           {/* Right 6 cols: Framed 3D Molecular Illustration */}
-          <Reveal delayMs={80} className="lg:col-span-6 flex flex-col">
+          <Reveal variant="scale" delayMs={100} className="lg:col-span-6 flex flex-col">
             <figure className="flex-1 flex flex-col overflow-hidden rounded-xl border border-[#DFC48C] bg-[#140F0B] shadow-[0_16px_40px_rgba(17,12,8,0.14)]">
               <div className="relative flex-1 min-h-[320px] sm:min-h-[380px] overflow-hidden bg-[#100D0B]">
                 <img

@@ -3,7 +3,7 @@ import type { EditorialEnhancementsContent } from '../data/editorialEnhancements
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
 import { BmiEducationalTool } from './BmiEducationalTool';
 import { EDITORIAL_MEDIA } from './editorialMedia';
-import { Reveal } from './Reveal';
+import { Reveal, StaggerGroup, StaggerItem } from './Reveal';
 
 interface IndicationsSectionProps {
   medical: MedicalPresentationContent;
@@ -26,7 +26,7 @@ export function IndicationsSection({
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left 5 cols: Editorial Healthy Habits Photography */}
-          <Reveal className="lg:col-span-5 flex flex-col">
+          <Reveal variant="scale" className="lg:col-span-5 flex flex-col">
             <figure className="flex-1 flex flex-col overflow-hidden rounded-xl border border-[#C5932C]/35 bg-[#19120C]">
               <div className="relative flex-1 min-h-[290px] sm:min-h-[360px] overflow-hidden">
                 <img
@@ -63,9 +63,9 @@ export function IndicationsSection({
               </p>
 
               {/* Architectural Horizontal Criteria Rows */}
-              <div className="mt-8 divide-y divide-[#C5932C]/30 border-y border-[#C5932C]/30">
+              <StaggerGroup className="mt-8 divide-y divide-[#C5932C]/30 border-y border-[#C5932C]/30">
                 {indications.items.map((item) => (
-                  <div
+                  <StaggerItem
                     key={item.id}
                     className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
                   >
@@ -82,9 +82,9 @@ export function IndicationsSection({
                         {item.description}
                       </p>
                     </div>
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerGroup>
             </div>
 
             <p className="mt-7 font-editorial italic text-[0.98rem] leading-[1.65] text-[#EBC877]">

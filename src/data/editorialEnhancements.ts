@@ -106,6 +106,20 @@ export interface EditorialEnhancementsContent {
     hintText: string;
   };
   officialReferenceLinks: Record<string, OfficialReferenceLink[]>;
+  footerPremium: {
+    colophonKicker: string;
+    editorialSummary: string;
+    navigationHeading: string;
+    resourcesHeading: string;
+    referencesHeading: string;
+    languageHeading: string;
+    packagingLinkLabel: string;
+    bmiToolLinkLabel: string;
+    checklistLinkLabel: string;
+    governanceTitle: string;
+    backToTopLabel: string;
+    editionNote: string;
+  };
 }
 
 export const EDITORIAL_ENHANCEMENTS: Record<
@@ -407,6 +421,21 @@ export const EDITORIAL_ENHANCEMENTS: Record<
         },
       ],
     },
+    footerPremium: {
+      colophonKicker: 'Dossiê Editorial Científico · Estudo Privado',
+      editorialSummary:
+        'Síntese educativa independente sobre a molécula tirzepatida, fundamentada em fontes regulatórias oficiais e integrada ao estudo privado de design TZ15®.',
+      navigationHeading: 'Índice do Dossiê',
+      resourcesHeading: 'Ferramentas & Fontes',
+      referencesHeading: 'Referências Oficiais',
+      languageHeading: 'Idioma da edição',
+      packagingLinkLabel: 'Sistema de Embalagens TZ15®',
+      bmiToolLinkLabel: 'Simulador informativo de IMC',
+      checklistLinkLabel: 'Roteiro para consulta médica',
+      governanceTitle: 'Compromisso editorial e responsabilidade médica',
+      backToTopLabel: 'Voltar ao topo',
+      editionNote: 'Edição trilíngue · PT · ES · DE',
+    },
   },
   es: {
     bmiCalculator: {
@@ -704,6 +733,21 @@ export const EDITORIAL_ENHANCEMENTS: Record<
         },
       ],
     },
+    footerPremium: {
+      colophonKicker: 'Dossier Editorial Científico · Estudio Privado',
+      editorialSummary:
+        'Síntesis educativa independiente sobre la molécula tirzepatida, respaldada por fuentes regulatorias oficiales e integrada al estudio privado de diseño TZ15®.',
+      navigationHeading: 'Índice del Dossier',
+      resourcesHeading: 'Herramientas y Fuentes',
+      referencesHeading: 'Referencias Oficiales',
+      languageHeading: 'Idioma de la edición',
+      packagingLinkLabel: 'Sistema de Envases TZ15®',
+      bmiToolLinkLabel: 'Simulador informativo de IMC',
+      checklistLinkLabel: 'Guía para consulta médica',
+      governanceTitle: 'Compromiso editorial y responsabilidad médica',
+      backToTopLabel: 'Volver arriba',
+      editionNote: 'Edición trilingüe · PT · ES · DE',
+    },
   },
   de: {
     bmiCalculator: {
@@ -1000,6 +1044,21 @@ export const EDITORIAL_ENHANCEMENTS: Record<
           url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2107519',
         },
       ],
+    },
+    footerPremium: {
+      colophonKicker: 'Wissenschaftliches Dossier · Private Studie',
+      editorialSummary:
+        'Unabhängige Fachinformation zum Wirkstoff Tirzepatid auf Grundlage offizieller Behördenquellen, verbunden mit der privaten Designstudie TZ15®.',
+      navigationHeading: 'Dossier-Verzeichnis',
+      resourcesHeading: 'Werkzeuge & Quellen',
+      referencesHeading: 'Offizielle Referenzen',
+      languageHeading: 'Sprache der Ausgabe',
+      packagingLinkLabel: 'TZ15® Verpackungssystem',
+      bmiToolLinkLabel: 'Informativer BMI-Rechner',
+      checklistLinkLabel: 'Checkliste für das Arztgespräch',
+      governanceTitle: 'Redaktionelle Transparenz & ärztliche Verantwortung',
+      backToTopLabel: 'Nach oben',
+      editionNote: 'Dreisprachige Ausgabe · PT · ES · DE',
     },
   },
 };

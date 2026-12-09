@@ -84,6 +84,11 @@ test('all three languages supply complete 7-item nav, brand, clinical studies, m
       }
     }
     assert.equal(enhancements.officialReferenceLinks['peer-reviewed'].length, 2);
+    assert.ok(enhancements.footerPremium.colophonKicker.length > 0);
+    assert.ok(enhancements.footerPremium.editorialSummary.length > 0);
+    assert.ok(enhancements.footerPremium.navigationHeading.length > 0);
+    assert.ok(enhancements.footerPremium.resourcesHeading.length > 0);
+    assert.ok(enhancements.footerPremium.backToTopLabel.length > 0);
   }
 });
 

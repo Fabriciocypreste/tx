@@ -6,9 +6,11 @@ import {
   ExternalLink,
   Scale,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
 import { toggleFaqItem } from '../utils/presentationLogic';
+import { Reveal, StaggerGroup, StaggerItem } from './Reveal';
 
 interface FaqReferencesSectionProps {
   medical: MedicalPresentationContent;
@@ -36,7 +38,7 @@ export function FaqReferencesSection({
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-16 lg:space-y-20">
         {/* Interactive FAQ Accordion */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
+          <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
             <p className="font-mono-tabular text-[0.8rem] font-medium tracking-[0.04em] text-[#DFB864]">
               {faq.indexLabel}
             </p>
@@ -50,14 +52,14 @@ export function FaqReferencesSection({
             <button
               type="button"
               onClick={() => onOpenGlossary()}
-              className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#C5932C]/45 bg-[#16100B] px-4 py-2 font-editorial text-[0.9rem] font-medium text-[#EBC877] transition-colors hover:border-[#EBC877] hover:bg-[#1E1610] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB864] whitespace-nowrap cursor-pointer"
+              className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#C5932C]/45 bg-[#16100B] px-4 py-2 font-editorial text-[0.9rem] font-medium text-[#EBC877] transition-all duration-200 hover:border-[#EBC877] hover:bg-[#1E1610] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB864] whitespace-nowrap cursor-pointer"
             >
               <BookOpen className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
               <span>{glossaryButtonLabel}</span>
             </button>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-8 divide-y divide-[#C5932C]/25 rounded-xl border border-[#C5932C]/35 bg-[#15100B] px-6 sm:px-8">
+          <Reveal delayMs={80} className="lg:col-span-8 divide-y divide-[#C5932C]/25 rounded-xl border border-[#C5932C]/35 bg-[#15100B] px-6 sm:px-8">
             {faq.items.map((item, idx) => {
               const isOpen = openFaqId === item.id;
               const panelId = `faq-panel-${item.id}`;
@@ -91,18 +93,24 @@ export function FaqReferencesSection({
                     </button>
                   </h3>
 
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      className="pb-5 pl-8 pr-4 font-editorial text-[0.96rem] leading-[1.7] text-[#DDD3C1] animate-panel-in"
-                    >
-                      {item.answer}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="pb-5 pl-8 pr-4 font-editorial text-[0.96rem] leading-[1.7] text-[#DDD3C1]"
+                      >
+                        {item.answer}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
 
         {/* Institutional References: Anvisa, EMA, Peer-Reviewed Literature */}
@@ -123,13 +131,13 @@ export function FaqReferencesSection({
             </div>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <StaggerGroup className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
             {references.items.map((refItem) => {
               const links = officialReferenceLinks[refItem.id] ?? [];
               return (
-                <div
+                <StaggerItem
                   key={refItem.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#C5932C]/30 bg-[#16100B] p-5 sm:p-6"
+                  className="flex flex-col justify-between rounded-xl border border-[#C5932C]/30 bg-[#16100B] p-5 sm:p-6 transition-colors duration-200 hover:border-[#C5932C]/55"
                 >
                   <div>
                     <p className="font-display font-semibold text-[1.14rem] text-[#EBC877]">
@@ -163,10 +171,10 @@ export function FaqReferencesSection({
                       ))}
                     </div>
                   )}
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
 
           {/* Transparent Separation Note: Tirzepatide vs. TZ15 Brand */}
           <div className="mt-6 rounded-xl border border-[#C5932C]/45 bg-[#1B140E] p-6">

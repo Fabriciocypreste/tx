@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { motion } from 'motion/react';
 import type { LanguageCode, SiteContent } from '../data/translations';
 import { CartonPillarIcon, DiamondPillarIcon, ShieldPillarIcon } from './Icons';
+import { GoldRuleReveal, StaggerGroup, StaggerItem } from './Reveal';
+
+const HERO_EASE = [0.16, 1, 0.3, 1] as const;
 
 interface HeroSectionProps {
   language: LanguageCode;
@@ -139,20 +143,53 @@ export function HeroSection({
         <div className="relative mx-auto max-w-[1440px] md:min-h-[560px] lg:min-h-[600px] xl:min-h-[630px] flex flex-col md:justify-center">
           {/* Editorial Copy Column (left on desktop, top on mobile) */}
           <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-10 pt-11 pb-8 md:py-14 pointer-events-none">
-            <div className="max-w-[520px] lg:max-w-[590px] animate-fade-up pointer-events-auto">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: 0.09, delayChildren: 0.04 },
+                },
+              }}
+              className="max-w-[520px] lg:max-w-[590px] pointer-events-auto"
+            >
               {/* Editorial Kicker + Tapering Gold Hairline */}
-              <div className="flex items-center gap-4 mb-5">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.55, ease: HERO_EASE },
+                  },
+                }}
+                className="flex items-center gap-4 mb-5"
+              >
                 <p className="font-editorial text-[0.82rem] sm:text-[0.88rem] tracking-[0.08em] text-[#DFB864]">
                   {content.hero.kicker}
                 </p>
-                <span
+                <motion.span
                   aria-hidden="true"
-                  className="hidden sm:block h-[1px] w-20 gold-rule-gradient shrink-0"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.8, delay: 0.2, ease: HERO_EASE }}
+                  className="hidden sm:block h-[1px] w-20 origin-left gold-rule-gradient shrink-0"
                 />
-              </div>
+              </motion.div>
 
               {/* Display Headline — “Ciência, conhecimento e cuidado.” */}
-              <h1 className="font-display font-normal text-[2.45rem] sm:text-[3.1rem] lg:text-[3.65rem] xl:text-[3.9rem] leading-[1.09] tracking-[-0.012em] text-[#FAF5EB] text-balance">
+              <motion.h1
+                variants={{
+                  hidden: { opacity: 0, y: 18 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.68, ease: HERO_EASE },
+                  },
+                }}
+                className="font-display font-normal text-[2.45rem] sm:text-[3.1rem] lg:text-[3.65rem] xl:text-[3.9rem] leading-[1.09] tracking-[-0.012em] text-[#FAF5EB] text-balance"
+              >
                 <span>
                   {content.hero.headlinePrefix}
                   <em className="italic font-normal text-gold-hero">
@@ -161,16 +198,36 @@ export function HeroSection({
                 </span>
                 <br />
                 <span>{content.hero.headlineLineTwo}</span>
-              </h1>
+              </motion.h1>
 
               {/* Editorial Deck */}
-              <p className="mt-6 font-editorial text-[1.05rem] sm:text-[1.14rem] leading-[1.6] text-[#ECE4D6]/90 max-w-[485px]">
+              <motion.p
+                variants={{
+                  hidden: { opacity: 0, y: 14 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.6, ease: HERO_EASE },
+                  },
+                }}
+                className="mt-6 font-editorial text-[1.05rem] sm:text-[1.14rem] leading-[1.6] text-[#ECE4D6]/90 max-w-[485px]"
+              >
                 {content.hero.subtitleLineOne}{' '}
                 {content.hero.subtitleLineTwo}
-              </p>
+              </motion.p>
 
               {/* Primary Editorial Action + Quiet Secondary Design Anchor */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 14 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.55, ease: HERO_EASE },
+                  },
+                }}
+                className="mt-8 flex flex-wrap items-center gap-4"
+              >
                 <button
                   type="button"
                   onClick={() => onNavigate('tirzepatida')}
@@ -187,21 +244,36 @@ export function HeroSection({
                 >
                   {content.hero.secondaryCta}
                 </button>
-              </div>
+              </motion.div>
 
               {/* Short Gold Hairline & Governance Note */}
-              <div
-                aria-hidden="true"
-                className="mt-7 mb-3.5 h-[1px] w-16 gold-rule-gradient"
-              />
-              <p className="font-editorial italic text-[0.88rem] text-[#DDD3C1]/80">
-                {content.hero.footnote}
-              </p>
-            </div>
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0 },
+                  visible: {
+                    opacity: 1,
+                    transition: { duration: 0.55, ease: HERO_EASE },
+                  },
+                }}
+              >
+                <div
+                  aria-hidden="true"
+                  className="mt-7 mb-3.5 h-[1px] w-16 gold-rule-gradient"
+                />
+                <p className="font-editorial italic text-[0.88rem] text-[#DDD3C1]/80">
+                  {content.hero.footnote}
+                </p>
+              </motion.div>
+            </motion.div>
           </div>
 
           {/* Single Responsive Banner Video Stage (below text on mobile, right-anchored cinematic frame on desktop) */}
-          <div className="px-5 sm:px-8 pb-10 md:p-0 md:absolute md:inset-y-0 md:right-0 md:w-[56%] lg:w-[57%] xl:w-[58%]">
+          <motion.div
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.1, ease: HERO_EASE }}
+            className="px-5 sm:px-8 pb-10 md:p-0 md:absolute md:inset-y-0 md:right-0 md:w-[56%] lg:w-[57%] xl:w-[58%]"
+          >
             <div className="relative aspect-video md:aspect-auto md:h-full w-full overflow-hidden rounded-xl md:rounded-none border border-[#D4AF5A]/30 md:border-0 bg-[#0B0805]">
               {!videoFailed ? (
                 <video
@@ -278,41 +350,42 @@ export function HeroSection({
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Crisp Metallic Gold Horizon Rule */}
-      <div aria-hidden="true" className="h-[2px] w-full gold-border-line" />
+      <GoldRuleReveal className="h-[2px] w-full gold-border-line" />
 
       {/* Three Editorial Pillars Band */}
       <div className="w-full bg-gradient-to-b from-[#F5EFE4] to-[#F9F4EB] py-8 sm:py-9 border-b border-[#E5D2AA]/65">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             {pillars.map((pillar) => {
               const IconComponent = pillar.icon;
               return (
-                <button
-                  key={pillar.id}
-                  type="button"
-                  onClick={() => onNavigate(pillar.id)}
-                  className="group flex items-center gap-4 sm:gap-5 rounded-xl border border-[#DFC48C] bg-[#FBF7F0] px-5 py-5 text-left shadow-[0_3px_14px_rgba(140,94,20,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5932C] hover:bg-[#FDFBF6] hover:shadow-[0_10px_26px_rgba(140,94,20,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B68327] cursor-pointer"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#B37E1E] transition-transform duration-200 group-hover:scale-105">
-                    <IconComponent className="h-10 w-10" />
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="font-display font-semibold text-[1.12rem] lg:text-[1.18rem] leading-snug text-[#1C1611] group-hover:text-[#7E5210] transition-colors">
-                      {pillar.title}
-                    </h2>
-                    <p className="mt-1 font-editorial text-[0.89rem] leading-[1.48] text-[#3F352B]">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </button>
+                <StaggerItem key={pillar.id} className="h-full">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(pillar.id)}
+                    className="group flex h-full w-full items-center gap-4 sm:gap-5 rounded-xl border border-[#DFC48C] bg-[#FBF7F0] px-5 py-5 text-left shadow-[0_3px_14px_rgba(140,94,20,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5932C] hover:bg-[#FDFBF6] hover:shadow-[0_10px_26px_rgba(140,94,20,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B68327] cursor-pointer"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#B37E1E] transition-transform duration-200 group-hover:scale-105">
+                      <IconComponent className="h-10 w-10" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="font-display font-semibold text-[1.12rem] lg:text-[1.18rem] leading-snug text-[#1C1611] group-hover:text-[#7E5210] transition-colors">
+                        {pillar.title}
+                      </h2>
+                      <p className="mt-1 font-editorial text-[0.89rem] leading-[1.48] text-[#3F352B]">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </button>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
         </div>
       </div>
     </section>

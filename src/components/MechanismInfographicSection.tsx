@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Brain, Utensils, Timer, Droplets, Activity } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { EditorialMediaCaptions } from '../data/clinicalStudiesData';
 import type {
   MechanismStepId,
   MedicalPresentationContent,
 } from '../data/medicalTranslations';
 import { EDITORIAL_MEDIA } from './editorialMedia';
+import { Reveal, StaggerGroup, StaggerItem } from './Reveal';
 
 interface MechanismInfographicSectionProps {
   medical: MedicalPresentationContent;
@@ -50,7 +52,7 @@ export function MechanismInfographicSection({
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
         {/* Editorial Section Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#C5932C]/25">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#C5932C]/25">
           <div className="max-w-2xl">
             <p className="font-mono-tabular text-[0.8rem] font-medium tracking-[0.04em] text-[#DFB864]">
               {mechanism.indexLabel}
@@ -65,12 +67,13 @@ export function MechanismInfographicSection({
           <p className="font-editorial italic text-[0.88rem] text-[#CBB898] lg:text-right max-w-xs">
             {mechanism.interactiveHint}
           </p>
-        </div>
+        </Reveal>
 
         {/* Museum-Grade 3D Anatomical Stage + Interactive 5-Step Physiological Pathway */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left 5 cols: 3D Translucent Anatomical Sculpture with Interactive Hotspots */}
-          <figure className="lg:col-span-5 flex flex-col overflow-hidden rounded-xl border border-[#C5932C]/35 bg-[#090705]">
+          <Reveal variant="scale" delayMs={60} className="lg:col-span-5 flex flex-col">
+            <figure className="flex-1 flex flex-col overflow-hidden rounded-xl border border-[#C5932C]/35 bg-[#090705]">
             <div className="relative flex-1 min-h-[380px] sm:min-h-[460px] overflow-hidden">
               <img
                 src={EDITORIAL_MEDIA.anatomy3dMetabolic}
@@ -114,89 +117,103 @@ export function MechanismInfographicSection({
             <figcaption className="border-t border-[#C5932C]/25 bg-[#120D09] px-5 py-3.5 font-editorial italic text-[0.84rem] leading-[1.52] text-[#CFC4B2]">
               {captions.anatomyCaption}
             </figcaption>
-          </figure>
+            </figure>
+          </Reveal>
 
           {/* Right 7 cols: 5 Interactive Step Tabs + Active Physiological Detail */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-            <div
-              role="tablist"
-              aria-label={mechanism.pathwayLabel}
+            <StaggerGroup
+              staggerDelay={0.055}
               className="grid grid-cols-1 sm:grid-cols-2 gap-3"
             >
-              {mechanism.steps.map((step, idx) => {
-                const Icon = STEP_ICONS[step.id];
-                const isSelected = step.id === currentStep.id;
-                const isLastOdd = idx === mechanism.steps.length - 1;
-                return (
-                  <button
-                    key={step.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveStepId(step.id)}
-                    className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB864] cursor-pointer ${
-                      isLastOdd ? 'sm:col-span-2' : ''
-                    } ${
-                      isSelected
-                        ? 'border-[#DFB864] bg-[#211810] shadow-[0_10px_28px_rgba(197,147,44,0.14)]'
-                        : 'border-[#C5932C]/25 bg-[#16100B] hover:border-[#C5932C]/55 hover:bg-[#1C140E]'
-                    }`}
-                  >
-                    <span
-                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-                        isSelected
-                          ? 'border-[#DFB864] bg-[#C5932C] text-[#110C08]'
-                          : 'border-[#C5932C]/35 bg-[#0E0A07] text-[#DFB864]'
-                      }`}
+              <div
+                role="tablist"
+                aria-label={mechanism.pathwayLabel}
+                className="contents"
+              >
+                {mechanism.steps.map((step, idx) => {
+                  const Icon = STEP_ICONS[step.id];
+                  const isSelected = step.id === currentStep.id;
+                  const isLastOdd = idx === mechanism.steps.length - 1;
+                  return (
+                    <StaggerItem
+                      key={step.id}
+                      className={isLastOdd ? 'sm:col-span-2' : ''}
                     >
-                      <Icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-[0.74rem] font-editorial text-[#BFA988]">
-                        <span className="font-mono-tabular font-semibold text-[#DFB864]">
-                          {step.number}
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={() => setActiveStepId(step.id)}
+                        className={`flex h-full w-full items-start gap-3.5 rounded-xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB864] cursor-pointer ${
+                          isSelected
+                            ? 'border-[#DFB864] bg-[#211810] shadow-[0_10px_28px_rgba(197,147,44,0.14)]'
+                            : 'border-[#C5932C]/25 bg-[#16100B] hover:border-[#C5932C]/55 hover:bg-[#1C140E] hover:-translate-y-0.5'
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                            isSelected
+                              ? 'border-[#DFB864] bg-[#C5932C] text-[#110C08]'
+                              : 'border-[#C5932C]/35 bg-[#0E0A07] text-[#DFB864]'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                         </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{step.organLabel}</span>
-                      </div>
-                      <h3 className="mt-1 font-display font-semibold text-[1.03rem] leading-snug text-[#FAF5EB]">
-                        {step.title}
-                      </h3>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 text-[0.74rem] font-editorial text-[#BFA988]">
+                            <span className="font-mono-tabular font-semibold text-[#DFB864]">
+                              {step.number}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>{step.organLabel}</span>
+                          </div>
+                          <h3 className="mt-1 font-display font-semibold text-[1.03rem] leading-snug text-[#FAF5EB]">
+                            {step.title}
+                          </h3>
+                        </div>
+                      </button>
+                    </StaggerItem>
+                  );
+                })}
+              </div>
+            </StaggerGroup>
 
             {/* Active Physiological Explanation Stage */}
-            <div
-              key={currentStep.id}
-              role="tabpanel"
-              aria-label={currentStep.title}
-              className="rounded-xl border border-[#C5932C]/40 bg-[#17110C] p-6 sm:p-7 animate-panel-in"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#C5932C]/20">
-                <div className="flex items-center gap-2.5 text-[0.82rem] font-editorial text-[#DFB864]">
-                  <ActiveIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="font-mono-tabular">{currentStep.number} / 05</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{currentStep.organLabel}</span>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentStep.id}
+                role="tabpanel"
+                aria-label={currentStep.title}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-xl border border-[#C5932C]/40 bg-[#17110C] p-6 sm:p-7"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#C5932C]/20">
+                  <div className="flex items-center gap-2.5 text-[0.82rem] font-editorial text-[#DFB864]">
+                    <ActiveIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="font-mono-tabular">{currentStep.number} / 05</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{currentStep.organLabel}</span>
+                  </div>
+                  <span className="font-mono-tabular text-[0.76rem] text-[#EBC877]">
+                    {currentStep.receptorTag}
+                  </span>
                 </div>
-                <span className="font-mono-tabular text-[0.76rem] text-[#EBC877]">
-                  {currentStep.receptorTag}
-                </span>
-              </div>
 
-              <h3 className="mt-4 font-display font-medium text-[1.5rem] sm:text-[1.72rem] leading-snug text-[#FAF5EB]">
-                {currentStep.title}
-              </h3>
-              <p className="mt-3 font-editorial text-[1.04rem] leading-[1.6] text-[#F1E8D8]">
-                {currentStep.summary}
-              </p>
-              <p className="mt-3 font-editorial text-[0.95rem] leading-[1.7] text-[#CFC4B2]">
-                {currentStep.physiologyDetail}
-              </p>
-            </div>
+                <h3 className="mt-4 font-display font-medium text-[1.5rem] sm:text-[1.72rem] leading-snug text-[#FAF5EB]">
+                  {currentStep.title}
+                </h3>
+                <p className="mt-3 font-editorial text-[1.04rem] leading-[1.6] text-[#F1E8D8]">
+                  {currentStep.summary}
+                </p>
+                <p className="mt-3 font-editorial text-[0.95rem] leading-[1.7] text-[#CFC4B2]">
+                  {currentStep.physiologyDetail}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

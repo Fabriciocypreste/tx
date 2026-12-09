@@ -1,9 +1,27 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { motion } from 'motion/react';
+
+export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'fade';
+
+const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
+
+const VARIANT_OFFSETS: Record<
+  RevealVariant,
+  { x?: number; y?: number; scale?: number }
+> = {
+  up: { y: 22 },
+  left: { x: -24 },
+  right: { x: 24 },
+  scale: { scale: 0.96, y: 12 },
+  fade: {},
+};
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
   delayMs?: number;
+  variant?: RevealVariant;
+  duration?: number;
   as?: 'div' | 'article';
 }
 
@@ -11,43 +29,127 @@ export function Reveal({
   children,
   className = '',
   delayMs = 0,
+  variant = 'up',
+  duration = 0.65,
   as = 'div',
 }: RevealProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const offset = VARIANT_OFFSETS[variant];
+  const initial = { opacity: 0, ...offset };
+  const visible = { opacity: 1, x: 0, y: 0, scale: 1 };
+  const transition = {
+    duration,
+    delay: delayMs / 1000,
+    ease: EDITORIAL_EASE,
+  };
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 }
+  if (as === 'article') {
+    return (
+      <motion.article
+        initial={initial}
+        whileInView={visible}
+        viewport={{ once: true, amount: 'some' }}
+        transition={transition}
+        className={`will-change-transform ${className}`}
+      >
+        {children}
+      </motion.article>
     );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const Tag = as;
+  }
 
   return (
-    <Tag
-      ref={ref}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-500 ease-out will-change-transform ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-      } ${className}`}
+    <motion.div
+      initial={initial}
+      whileInView={visible}
+      viewport={{ once: true, amount: 'some' }}
+      transition={transition}
+      className={`will-change-transform ${className}`}
     >
       {children}
-    </Tag>
+    </motion.div>
+  );
+}
+
+interface StaggerGroupProps {
+  children: ReactNode;
+  className?: string;
+  staggerDelay?: number;
+  delayChildren?: number;
+}
+
+export function StaggerGroup({
+  children,
+  className = '',
+  staggerDelay = 0.075,
+  delayChildren = 0.05,
+}: StaggerGroupProps) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 'some' }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: staggerDelay,
+            delayChildren,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface StaggerItemProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function StaggerItem({ children, className = '' }: StaggerItemProps) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 18 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.55,
+            ease: EDITORIAL_EASE,
+          },
+        },
+      }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface GoldRuleRevealProps {
+  className?: string;
+  delayMs?: number;
+}
+
+export function GoldRuleReveal({
+  className = '',
+  delayMs = 0,
+}: GoldRuleRevealProps) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ scaleX: 0, opacity: 0.35 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{
+        duration: 0.85,
+        delay: delayMs / 1000,
+        ease: EDITORIAL_EASE,
+      }}
+      className={`origin-left will-change-transform ${className}`}
+    />
   );
 }

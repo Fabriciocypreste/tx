@@ -8,13 +8,14 @@ import {
   TrendingDown,
   FileText,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import type {
   ClinicalStudiesSectionContent,
   ClinicalStudyId,
 } from '../data/clinicalStudiesData';
 import type { MedicalPresentationContent } from '../data/medicalTranslations';
 import { computeChartBarPercent } from '../utils/presentationLogic';
-import { Reveal } from './Reveal';
+import { Reveal, StaggerGroup, StaggerItem } from './Reveal';
 
 interface ClinicalStudiesSectionProps {
   clinical: ClinicalStudiesSectionContent;
@@ -59,7 +60,7 @@ export function ClinicalStudiesSection({
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-16 lg:space-y-20">
         {/* Header + Study Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#DFC48C]/85">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#DFC48C]/85">
           <div className="max-w-2xl">
             <p className="font-mono-tabular text-[0.8rem] font-medium tracking-[0.04em] text-[#8C5E14]">
               {clinical.indexLabel}
@@ -98,13 +99,14 @@ export function ClinicalStudiesSection({
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Mandatory Institutional Attribution Notice */}
-        <div
-          role="note"
-          className="rounded-xl border border-[#C5932C]/65 bg-[#F4EAD6]/70 px-6 py-5"
-        >
+        <Reveal delayMs={60}>
+          <div
+            role="note"
+            className="rounded-xl border border-[#C5932C]/65 bg-[#F4EAD6]/70 px-6 py-5"
+          >
           <div className="flex items-start gap-3.5">
             <FileText
               className="h-5 w-5 text-[#8C5E14] shrink-0 mt-0.5"
@@ -120,7 +122,8 @@ export function ClinicalStudiesSection({
               </p>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         {/* Interactive Published Trial Chart + Scientific Context Inspector */}
         <div
@@ -206,8 +209,15 @@ export function ClinicalStudiesSection({
                                 />
                               ))}
                             </div>
-                            <div
-                              className={`relative h-full rounded-md transition-all duration-500 ease-out ${
+                            <motion.div
+                              initial={{ scaleX: 0 }}
+                              whileInView={{ scaleX: 1 }}
+                              viewport={{ once: true, amount: 0.2 }}
+                              transition={{
+                                duration: 0.75,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              className={`relative h-full origin-left rounded-md transition-colors duration-300 ${
                                 point.isComparator
                                   ? 'bg-[#6F6254]'
                                   : isSelected
@@ -297,11 +307,11 @@ export function ClinicalStudiesSection({
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
+          <StaggerGroup className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
             {benefits.items.map((item, idx) => {
               const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
               return (
-                <div
+                <StaggerItem
                   key={item.id}
                   className="border-t border-[#DFC48C] pt-5 flex flex-col justify-between"
                 >
@@ -323,10 +333,10 @@ export function ClinicalStudiesSection({
                       {item.detail}
                     </p>
                   </div>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#DFC48C] bg-[#F3E9D6]/65 px-6 py-4">
             <p className="font-display font-semibold text-[0.98rem] text-[#1C1611] whitespace-nowrap">
