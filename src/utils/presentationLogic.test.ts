@@ -2,17 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_LANGUAGE,
+  buildQrDeepLinkUrl,
   calculateBmi,
   clampZoomLevel,
   classifyBmi,
   computeChartBarPercent,
   computeScrollProgress,
+  computeTutorialProgressPercent,
   filterGlossaryTerms,
   formatConsultationChecklistText,
+  getApplicationTutorialsContent,
   getClinicalStudiesContent,
   getEditorialEnhancements,
   getLanguageOption,
   getMedicalContent,
+  getNextRotationZone,
   getPackagingViewsOrder,
   getSiteContent,
   hasValidationErrors,
@@ -89,6 +93,19 @@ test('all three languages supply complete 7-item nav, brand, clinical studies, m
     assert.ok(enhancements.footerPremium.navigationHeading.length > 0);
     assert.ok(enhancements.footerPremium.resourcesHeading.length > 0);
     assert.ok(enhancements.footerPremium.backToTopLabel.length > 0);
+
+    const tutorials = getApplicationTutorialsContent(code);
+    assert.equal(tutorials.modules.length, 3);
+    assert.deepEqual(
+      tutorials.modules.map((m) => m.steps.length),
+      [5, 4, 4]
+    );
+    assert.equal(tutorials.rotationPlanner.zones.length, 3);
+    assert.equal(tutorials.sharpsSummary.rules.length, 3);
+    assert.ok(tutorials.qrCard.title.length > 0);
+    assert.ok(tutorials.qrCard.scanCaption.length > 0);
+    assert.ok(tutorials.qrCard.modalTitle.length > 0);
+    assert.ok(tutorials.footerShortcutLabel.length > 0);
   }
 });
 
@@ -178,4 +195,25 @@ test('evaluation form validation rejects empty/invalid fields and accepts valid 
     ptContent
   );
   assert.equal(hasValidationErrors(validErrors), false);
+});
+
+test('post-prescription tutorial helpers build QR deep-links, bound progress, and cycle rotation zones deterministically', () => {
+  assert.equal(
+    buildQrDeepLinkUrl('https://tz15.example.com/', 'pt'),
+    'https://tz15.example.com/?acesso=pos-prescricao&lang=pt#guia-aplicacao'
+  );
+  assert.equal(
+    buildQrDeepLinkUrl('http://localhost:3000', 'de'),
+    'http://localhost:3000/?acesso=pos-prescricao&lang=de#guia-aplicacao'
+  );
+
+  assert.equal(computeTutorialProgressPercent(0, 5), 20);
+  assert.equal(computeTutorialProgressPercent(2, 5), 60);
+  assert.equal(computeTutorialProgressPercent(4, 5), 100);
+  assert.equal(computeTutorialProgressPercent(10, 5), 100);
+  assert.equal(computeTutorialProgressPercent(0, 0), 0);
+
+  assert.equal(getNextRotationZone('abdomen'), 'thigh');
+  assert.equal(getNextRotationZone('thigh'), 'upper-arm');
+  assert.equal(getNextRotationZone('upper-arm'), 'abdomen');
 });

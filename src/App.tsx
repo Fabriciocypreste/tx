@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
+import { ApplicationTutorialsSection } from './components/ApplicationTutorialsSection';
 import { ClinicalStudiesSection } from './components/ClinicalStudiesSection';
 import { FaqReferencesSection } from './components/FaqReferencesSection';
 import { Footer } from './components/Footer';
@@ -20,6 +21,7 @@ import type { LanguageCode } from './data/translations';
 import {
   DEFAULT_LANGUAGE,
   computeScrollProgress,
+  getApplicationTutorialsContent,
   getClinicalStudiesContent,
   getEditorialEnhancements,
   getLanguageOption,
@@ -32,19 +34,39 @@ const STORAGE_KEY = 'tz15_presentation_lang';
 
 function readInitialLanguage(): LanguageCode {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const queryLang = params.get('lang');
+    if (isValidLanguageCode(queryLang)) {
+      return queryLang;
+    }
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (isValidLanguageCode(saved)) {
       return saved;
     }
   } catch {
-    // Ignore storage access errors in restricted environments
+    // Ignore storage/URL access errors in restricted environments
   }
   return DEFAULT_LANGUAGE;
 }
 
+function readInitialQrArrival(): boolean {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return (
+      params.get('acesso') === 'pos-prescricao' ||
+      window.location.hash === '#guia-aplicacao'
+    );
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
   const [language, setLanguage] = useState<LanguageCode>(readInitialLanguage);
-  const [activeSection, setActiveSection] = useState<string>('inicio');
+  const [arrivedViaQr] = useState<boolean>(readInitialQrArrival);
+  const [activeSection, setActiveSection] = useState<string>(
+    arrivedViaQr ? 'guia-aplicacao' : 'inicio'
+  );
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [glossaryOpen, setGlossaryOpen] = useState<boolean>(false);
   const [glossaryTermId, setGlossaryTermId] = useState<string | null>(null);
@@ -53,6 +75,7 @@ export default function App() {
   const medical = getMedicalContent(language);
   const clinical = getClinicalStudiesContent(language);
   const enhancements = getEditorialEnhancements(language);
+  const tutorials = getApplicationTutorialsContent(language);
 
   useEffect(() => {
     const option = getLanguageOption(language);
@@ -89,6 +112,17 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!arrivedViaQr) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById('guia-aplicacao');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [arrivedViaQr]);
+
+  useEffect(() => {
     const sectionIds = [
       'inicio',
       'tirzepatida',
@@ -97,6 +131,7 @@ export default function App() {
       'indicacoes',
       'seguranca',
       'faq',
+      'guia-aplicacao',
       'embalagens',
     ];
     const elements = sectionIds
@@ -187,6 +222,11 @@ export default function App() {
             glossaryButtonLabel={enhancements.glossary.buttonLabel}
             onOpenGlossary={handleOpenGlossary}
           />
+          <ApplicationTutorialsSection
+            language={language}
+            tutorials={tutorials}
+            arrivedViaQr={arrivedViaQr}
+          />
           <PackagingSection
             content={content}
             packagingZoom={enhancements.packagingZoom}
@@ -198,6 +238,7 @@ export default function App() {
           footerPremium={enhancements.footerPremium}
           officialReferenceLinks={enhancements.officialReferenceLinks}
           glossaryButtonLabel={enhancements.glossary.buttonLabel}
+          tutorialsShortcutLabel={tutorials.footerShortcutLabel}
           onSelectLanguage={setLanguage}
           onNavigate={handleNavigate}
           onOpenGlossary={handleOpenGlossary}

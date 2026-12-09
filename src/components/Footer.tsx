@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   ExternalLink,
   Globe,
+  QrCode,
   Scale,
 } from 'lucide-react';
 import type { EditorialEnhancementsContent } from '../data/editorialEnhancements';
@@ -22,6 +23,7 @@ interface FooterProps {
   footerPremium: EditorialEnhancementsContent['footerPremium'];
   officialReferenceLinks: EditorialEnhancementsContent['officialReferenceLinks'];
   glossaryButtonLabel: string;
+  tutorialsShortcutLabel: string;
   onSelectLanguage: (language: LanguageCode) => void;
   onNavigate: (sectionId: string) => void;
   onOpenGlossary: (termId?: string) => void;
@@ -33,6 +35,7 @@ export function Footer({
   footerPremium,
   officialReferenceLinks,
   glossaryButtonLabel,
+  tutorialsShortcutLabel,
   onSelectLanguage,
   onNavigate,
   onOpenGlossary,
@@ -58,7 +61,8 @@ export function Footer({
     { num: '04', id: 'indicacoes', label: content.nav.indications },
     { num: '05', id: 'seguranca', label: content.nav.safety },
     { num: '06', id: 'faq', label: content.nav.faq },
-    { num: '07', id: 'embalagens', label: footerPremium.packagingLinkLabel },
+    { num: '07', id: 'guia-aplicacao', label: tutorialsShortcutLabel },
+    { num: '08', id: 'embalagens', label: footerPremium.packagingLinkLabel },
   ];
 
   const flattenedRefs = [
@@ -256,6 +260,28 @@ export function Footer({
                     />
                     <span className="font-editorial text-[0.92rem] text-[#FAF5EB] truncate">
                       {footerPremium.checklistLinkLabel}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-[#DFB864] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('guia-aplicacao')}
+                  className="group flex w-full items-center justify-between gap-3 rounded-lg border border-[#C5932C]/30 bg-[#140F0B] px-4 py-3 text-left transition-all duration-200 hover:border-[#DFB864]/70 hover:bg-[#1B140E] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC877] cursor-pointer"
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <QrCode
+                      className="h-4 w-4 shrink-0 text-[#DFB864]"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    <span className="font-editorial text-[0.92rem] text-[#FAF5EB] truncate">
+                      {tutorialsShortcutLabel}
                     </span>
                   </span>
                   <ArrowUpRight

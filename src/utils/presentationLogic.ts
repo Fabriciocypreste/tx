@@ -1,4 +1,9 @@
 import {
+  APPLICATION_TUTORIALS_TRANSLATIONS,
+  type ApplicationTutorialsContent,
+  type RotationZoneId,
+} from '../data/applicationTutorialsData';
+import {
   CLINICAL_STUDIES_TRANSLATIONS,
   type ClinicalStudiesSectionContent,
 } from '../data/clinicalStudiesData';
@@ -76,6 +81,37 @@ export function getEditorialEnhancements(
   code: LanguageCode
 ): EditorialEnhancementsContent {
   return EDITORIAL_ENHANCEMENTS[code] ?? EDITORIAL_ENHANCEMENTS[DEFAULT_LANGUAGE];
+}
+
+export function getApplicationTutorialsContent(
+  code: LanguageCode
+): ApplicationTutorialsContent {
+  return (
+    APPLICATION_TUTORIALS_TRANSLATIONS[code] ??
+    APPLICATION_TUTORIALS_TRANSLATIONS[DEFAULT_LANGUAGE]
+  );
+}
+
+export function buildQrDeepLinkUrl(origin: string, language: LanguageCode): string {
+  const safeOrigin = origin.trim().replace(/\/+$/, '') || 'https://tz15-editorial.example';
+  return `${safeOrigin}/?acesso=pos-prescricao&lang=${language}#guia-aplicacao`;
+}
+
+export function computeTutorialProgressPercent(
+  stepIndex: number,
+  totalSteps: number
+): number {
+  if (totalSteps <= 0 || !Number.isFinite(stepIndex)) return 0;
+  const clamped = Math.max(0, Math.min(totalSteps - 1, Math.floor(stepIndex)));
+  return Math.round(((clamped + 1) / totalSteps) * 100);
+}
+
+const ROTATION_ORDER: readonly RotationZoneId[] = ['abdomen', 'thigh', 'upper-arm'];
+
+export function getNextRotationZone(current: RotationZoneId): RotationZoneId {
+  const index = ROTATION_ORDER.indexOf(current);
+  if (index === -1) return ROTATION_ORDER[0];
+  return ROTATION_ORDER[(index + 1) % ROTATION_ORDER.length];
 }
 
 export function classifyBmi(bmi: number): BmiCategory {
